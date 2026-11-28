@@ -113,6 +113,27 @@
       "d /var/www 2775 wwwrun wwwrun -"
       "d /var/lib/mysql8 0700 mysql8 mysql8 -"
     ];
+
+    # Scaffold the Laravel app once (composer needs the network, so it runs at
+    # boot as xjle rather than at build time; skipped once artisan exists).
+    systemd.services.laravel-scaffold = {
+      description = "Scaffold Laravel app in /var/www/laravel";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "network-online.target" ];
+      wants = [ "network-online.target" ];
+      unitConfig.ConditionPathExists = "!/var/www/laravel/artisan";
+      serviceConfig = {
+        Type = "oneshot";
+        User = "xjle";
+      };
+      script = ''
+        ${pkgs.php.packages.composer}/bin/composer create-project \
+          laravel/laravel /var/www/laravel --no-interaction --prefer-dist
+        ${pkgs.coreutils}/bin/chgrp -R wwwrun /var/www/laravel
+        ${pkgs.coreutils}/bin/chmod -R g+rwX /var/www/laravel/storage \
+          /var/www/laravel/bootstrap/cache
+      '';
+    };
     environment.systemPackages = [
       pkgs.php
       pkgs.php.packages.composer
