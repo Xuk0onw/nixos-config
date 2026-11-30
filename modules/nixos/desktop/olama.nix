@@ -1,10 +1,15 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.nixos.ollama = { pkgs, ... }: {
     services.ollama = {
       enable = true;
-      package = pkgs.ollama-cuda;
+      # Pinned to the rev whose ollama-cuda 0.40.11 is on cache.nixos-cuda.org;
+      # current nixpkgs' 0.40.18 fails to build (llama.cpp needs nvml.h).
+      package = (import "${inputs.nixpkgs-ollama}" {
+        inherit (pkgs.stdenv.hostPlatform) system;
+        config.allowUnfree = true;
+      }).ollama-cuda;
 
       environmentVariables = {
         OLLAMA_NUM_PARALLEL = "1";
