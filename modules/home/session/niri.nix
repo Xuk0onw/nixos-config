@@ -3,7 +3,7 @@
 let
   mkNiri = { terminal, terminalName, scale, desktopBinds }: { pkgs, ... }:
     let
-      rawConfig = builtins.readFile ./config/niri.kdl;
+      rawConfig = builtins.readFile ../config/niri.kdl;
       finalConfig = builtins.replaceStrings
         [ "@TERMINAL@" "@TERMINAL_NAME@" "@QUICKSHELL_BIND@" "@ROFI_BIND@" ]
         [

@@ -16,7 +16,7 @@
     };
   in
   {
-    xdg.configFile."opencode/opencode.jsonc".source = ./config/opencode/opencode.jsonc;
+    xdg.configFile."opencode/opencode.jsonc".source = ../config/opencode/opencode.jsonc;
     xdg.configFile."opencode/skills/impeccable".source =
       "${inputs.impeccable}/.opencode/skills/impeccable";
     xdg.configFile."opencode/commands/impeccable.md".source =

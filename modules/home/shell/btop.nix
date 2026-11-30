@@ -12,7 +12,7 @@
     };
 
     xdg.configFile."btop/themes/catppuccin_mocha.theme".source =
-      ./config/btop/catppuccin_mocha.theme;
+      ../config/btop/catppuccin_mocha.theme;
   };
 
 }

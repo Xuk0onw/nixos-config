@@ -17,7 +17,7 @@
         nixpkgs.useGlobalPackages = true;
 
         # craftzdog's lua utils (icons, lualine components, tabline, lazygit, editor helpers)
-        extraFiles."lua/craftzdog".source = ./config/nvim/lua/craftzdog;
+        extraFiles."lua/craftzdog".source = ../config/nvim/lua/craftzdog;
 
         extraPlugins = with pkgs.vimPlugins; [
           solarized-osaka-nvim
