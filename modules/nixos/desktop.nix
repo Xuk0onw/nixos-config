@@ -15,6 +15,8 @@
       ollama
       wallpaperengine
       lamp
+      vm
+      winbox
     ]) ++ [
       inputs.umbriel.nixosModules.default
       inputs.mangowm.nixosModules.mango

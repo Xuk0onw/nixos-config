@@ -7,7 +7,7 @@
     environment.variables = {
       XCURSOR_THEME = "Bibata-Modern-Classic";
       XCURSOR_SIZE = "22";
-      GTK_THEME = "Adwaita-Black";
+      GTK_THEME = "Tela-circle-dark";
     };
 
     environment.systemPackages = with pkgs; [
