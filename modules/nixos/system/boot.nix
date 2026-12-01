@@ -8,6 +8,14 @@
           enable = true;
           maxGenerations = 10;
 
+          # Keep the generations folder name used by the old limine installer.
+          extraInstallCommands = ''
+            conf=/boot/limine/limine.conf
+            ${pkgs.gnused}/bin/sed -i \
+              -e 's|^/+NixOS default profile$|/+NixOS generations|' \
+              "$conf"
+          '';
+
           style = {
             wallpapers = [ ];
 
