@@ -99,8 +99,9 @@ dendritic pattern: `flake.nix` is a thin entrypoint, `import-tree` auto-imports 
   `flake.modules.nixos.desktop` / `.thinkpad` and
   `flake.modules.homeManager.desktop` / `.thinkpad`.
 - Hostnames are set in `modules/nixos/{desktop,thinkpad}.nix`; kernels too: desktop uses
-  `linuxPackages_zen`, then `desktop/cachykernel.nix` `lib.mkForce`s the CachyOS zen4
-  kernel; thinkpad uses `linuxPackages_xanmod`.
+  `linuxPackages_zen`; `desktop/cachykernel.nix` still carries the CachyOS zen4 overlay
+  and pin but its `boot.kernelPackages` override is temporarily commented out; thinkpad
+  uses `linuxPackages_xanmod`.
 - Thinkpad gets foot/fuzzel/firefox and its own niri/wlogout variants; desktop gets
   kitty/rofi/opencode/helium/games/wine.
 - `modules/home/session/niri.nix` and `modules/home/session/wlogout.nix` generate both
