@@ -26,7 +26,6 @@
       pkgs.kitty
       pkgs.discord
       pkgs.winboat
-      pkgs.virtualbox
     ];
 
     programs.fish.shellAliases = {
