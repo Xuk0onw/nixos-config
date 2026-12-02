@@ -138,6 +138,7 @@
       pkgs.php
       pkgs.php.packages.composer
       pkgs.nodejs
+      pkgs.laravel
       (pkgs.writeShellScriptBin "mysql8"
         ''exec ${pkgs.mysql84}/bin/mysql --socket=/run/mysqld8/mysqld.sock "$@"'')
     ];

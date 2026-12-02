@@ -21,7 +21,6 @@
 
       loadModels = [
         "gemma4:e2b"
-        "gemma4:12b"
         "gemma4:12b-it-q4_K_M"
         "qwen3.5:9b-q4_K_M"
       ];

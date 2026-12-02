@@ -2,8 +2,7 @@
   "$schema": "https://opencode.ai/config.json",
   // === Models ===
   "model": "opencode/deepseek-v4.1-flash-free",
-  "small_model": "opencode/hy4-flash-free",
-  "autoupdate": "notify",
+  "update": "notify",
   // === Plugins ===
   "plugins": [
     "@dietrichgebert/ponytail",
@@ -16,36 +15,41 @@
   // === Providers ===
   // NOTE: limit.context only tells OpenCode the size. Ollama must ALSO be set
   // to the same num_ctx (OLLAMA_CONTEXT_LENGTH=32768), or it silently truncates.
-  "provider": {
+  "providers": {
     "ollama": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "Ollama (local)",
-      "options": {
+      "settings": {
         "baseURL": "http://127.0.0.1:11434/v1"
       },
       "models": {
-        "qwen3.5:9b": {
-          "name": "Qwen 3.5 9B (local)",
-          "tool_call": true,
+        "qwen3.5:9b-q4_K_M": {
+          "name": "Qwen 3.5 9B q4_K_M (local)",
+          "capabilities": {
+            "tools": true
+          },
           "limit": {
             "context": 32768,
             "output": 8192
           }
         },
-        "gemma4:12b": {
-          "name": "gemma4:12b (local)",
-          "tool_call": true,
+        "gemma4:12b-it-q4_K_M": {
+          "name": "gemma4:12b-it-q4_K_M (local)",
+          "capabilities": {
+            "tools": true
+          },
           "limit": {
             "context": 32768,
             "output": 16384
           }
         },
-        "fredrezones55/Gemma-4-Uncensored-HauhauCS-Aggressive:e4b": {
-          "name": "Gemma 4 Uncensored (local)",
-          "tool_call": true,
+        "gemma4:e2b": {
+          "name": "Gemma 4 E2B (local)",
+          "capabilities": {
+            "tools": true
+          },
           "limit": {
-            "context": 32768,
-            "output": 8192
+            "context": 8192,
+            "output": 4096
           }
         }
       }
@@ -72,124 +76,112 @@
     }
   },
   // === Permissions ===
-  "permission": {
-    "read": {
-      ".env": "allow",
-      ".env.*": "allow",
-      ".env-*": "allow"
-    },
-    "external_directory": "allow",
-    "bash": {
-      "git push": "allow",
-      "git push *": "allow",
-      "sudo *": "deny",
-      "rm -rf /": "deny",
-      "rm -rf /*": "deny",
-      "rm -rf ~": "deny",
-      "rm -rf ~/*": "deny",
-      ":(){:|:&};:": "deny"
-    }
-  },
+  // V2 rules are ordered and the last match wins, so broad rules come before exceptions.
+  "permissions": [
+    { "action": "read", "resource": ".env", "effect": "allow" },
+    { "action": "read", "resource": ".env.*", "effect": "allow" },
+    { "action": "read", "resource": ".env-*", "effect": "allow" },
+    { "action": "external_directory", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "git push", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "allow" },
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf /", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf /*", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf ~", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf ~/*", "effect": "deny" },
+    { "action": "shell", "resource": ":(){:|:&};:", "effect": "deny" }
+  ],
   // === MCP Servers ===
   // Heavy servers disabled: their tool schemas overwhelm small local models.
-  // Set "enabled": true when using cloud models for web/Next.js work.
+  // Set "disabled": false when using cloud models for web/Next.js work.
   "mcp": {
-    "next-devtools": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "next-devtools-mcp@latest"
-      ],
-      "enabled": false
-    },
-    "chrome-devtools": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "chrome-devtools-mcp@latest"
-      ],
-      "enabled": false
-    },
-    "context7": {
-      "type": "remote",
-      "url": "https://mcp.context7.com/mcp",
-      "enabled": true
-    },
-    "fetch": {
-      "type": "local",
-      "command": [
-        "uvx",
-        "mcp-server-fetch"
-      ],
-      "enabled": true
+    "servers": {
+      "next-devtools": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "next-devtools-mcp@latest"
+        ],
+        "disabled": true
+      },
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "chrome-devtools-mcp@latest"
+        ],
+        "disabled": true
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "fetch": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "mcp-server-fetch"
+        ]
+      }
     }
   },
   // === Agent Overrides ===
-  "agent": {
-    "build": {
-      "temperature": 0.2
+  "agents": {
+    // Replaces V1 small_model (title generation).
+    "title": {
+      "model": "opencode/hy4-flash-free"
     },
     "plan": {
       "model": "opencode/deepseek-v4.1-flash-free",
-      "temperature": 0.1,
-      "permission": {
-        "edit": "deny",
-        "bash": {
-          "git status": "allow",
-          "git diff*": "allow",
-          "git log*": "allow",
-          "git show*": "allow",
-          "bd *": "allow",
-          "rg *": "allow",
-          "tree *": "allow",
-          "wc *": "allow",
-          "head *": "allow",
-          "tail *": "allow",
-          "pnpm exec tsc*": "allow",
-          "pnpm run lint*": "allow",
-          "pnpm test*": "allow",
-          "*": "deny"
-        }
-      }
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "git status", "effect": "allow" },
+        { "action": "shell", "resource": "git diff *", "effect": "allow" },
+        { "action": "shell", "resource": "git log *", "effect": "allow" },
+        { "action": "shell", "resource": "git show *", "effect": "allow" },
+        { "action": "shell", "resource": "bd *", "effect": "allow" },
+        { "action": "shell", "resource": "rg *", "effect": "allow" },
+        { "action": "shell", "resource": "tree *", "effect": "allow" },
+        { "action": "shell", "resource": "wc *", "effect": "allow" },
+        { "action": "shell", "resource": "head *", "effect": "allow" },
+        { "action": "shell", "resource": "tail *", "effect": "allow" },
+        { "action": "shell", "resource": "pnpm exec tsc *", "effect": "allow" },
+        { "action": "shell", "resource": "pnpm run lint *", "effect": "allow" },
+        { "action": "shell", "resource": "pnpm test *", "effect": "allow" }
+      ]
     },
     "security": {
       "mode": "subagent",
       "model": "opencode/deepseek-v4.1-flash-free",
-      "temperature": 0.1,
-      "permission": {
-        "edit": "deny"
-      },
-      "description": "Security auditor - scans for vulnerabilities using Snyk tools (SCA, SAST, IaC, container). Read-only, reports findings without modification."
+      "description": "Security auditor - scans for vulnerabilities using Snyk tools (SCA, SAST, IaC, container). Read-only, reports findings without modification.",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" }
+      ]
     },
     "test-writer": {
       "mode": "subagent",
       "model": "opencode/deepseek-v4.1-flash-free",
-      "temperature": 0.2,
-      "permission": {
-        "edit": {
-          "**/*.test.ts": "allow",
-          "**/*.spec.ts": "allow",
-          "**/*.test.tsx": "allow",
-          "**/*.spec.tsx": "allow",
-          "*": "deny"
-        }
-      },
-      "description": "Test specialist - generates comprehensive unit, integration, and e2e tests. Can only write to test files."
+      "description": "Test specialist - generates comprehensive unit, integration, and e2e tests. Can only write to test files.",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "**/*.test.ts", "effect": "allow" },
+        { "action": "edit", "resource": "**/*.spec.ts", "effect": "allow" },
+        { "action": "edit", "resource": "**/*.test.tsx", "effect": "allow" },
+        { "action": "edit", "resource": "**/*.spec.tsx", "effect": "allow" }
+      ]
     },
     "docs": {
       "mode": "subagent",
       "model": "opencode/deepseek-v4.1-flash-free",
-      "temperature": 0.3,
-      "permission": {
-        "edit": {
-          "**/*.md": "allow",
-          "**/*.mdx": "allow",
-          "*": "deny"
-        }
-      },
-      "description": "Documentation writer - generates and updates markdown docs, READMEs, and guides. Can only write to .md/.mdx files."
+      "description": "Documentation writer - generates and updates markdown docs, READMEs, and guides. Can only write to .md/.mdx files.",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "**/*.md", "effect": "allow" },
+        { "action": "edit", "resource": "**/*.mdx", "effect": "allow" }
+      ]
     }
   }
 }
