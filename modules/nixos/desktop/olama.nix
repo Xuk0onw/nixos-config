@@ -20,9 +20,10 @@
       };
 
       loadModels = [
-        "qwen3.5:9b"
+        "gemma4:e2b"
         "gemma4:12b"
-        "fredrezones55/Gemma-4-Uncensored-HauhauCS-Aggressive:e4b"
+        "gemma4:12b-it-q4_K_M"
+        "qwen3.5:9b-q4_K_M"
       ];
     };
   };
