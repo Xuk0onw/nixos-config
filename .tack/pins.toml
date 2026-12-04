@@ -114,3 +114,15 @@ url = "github:0xc000022070/zen-browser-flake"
 [inputs.zen-browser.follows]
 home-manager = "home-manager"
 nixpkgs = "nixpkgs"
+
+[inputs.devshell]
+url = "github:numtide/devshell"
+
+[inputs.devshell.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.treefmt-nix]
+url = "github:numtide/treefmt-nix"
+
+[inputs.treefmt-nix.follows]
+nixpkgs = "nixpkgs"
