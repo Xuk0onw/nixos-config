@@ -84,9 +84,6 @@ url = "github:xddxdd/nix-cachyos-kernel/release"
 [inputs.nixpkgs]
 url = "github:nixos/nixpkgs/nixos-unstable"
 
-[inputs.nixpkgs-ollama]
-url = "github:nixos/nixpkgs?rev=d357a2b54f0b6dc4aeb4e993190a52cf151b6f24"
-
 [inputs.nixvim]
 url = "github:nix-community/nixvim"
 
