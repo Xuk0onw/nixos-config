@@ -25,6 +25,7 @@
           pkgs.php
           pkgs.composer
           pkgs.nodejs
+          pkgs.laravel
         ];
       };
     };
