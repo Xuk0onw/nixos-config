@@ -54,7 +54,32 @@
       wl-mirror
     ];
 
-    programs.niri.enable = true;
+    programs.niri =
+      let
+        niriBase = pkgs.niri;
+      in
+      {
+        enable = true;
+        package = pkgs.symlinkJoin {
+          pname = "${niriBase.pname}-wrapped";
+          inherit (niriBase) version;
+
+          paths = [ niriBase ];
+
+          # Keep the display-manager session metadata the NixOS niri module reads.
+          passthru = (niriBase.passthru or { }) // {
+            unwrapped = niriBase;
+          };
+
+          postBuild = ''
+            rm "$out/bin/niri-session"
+            cp -p ${niriBase}/bin/niri-session "$out/bin/niri-session"
+            substituteInPlace "$out/bin/niri-session" \
+              --replace-fail 'systemctl --user import-environment' \
+              'systemctl --user import-environment $(printenv | cut -d"=" -f1 | tr "\n" " ")'
+          '';
+        };
+      };
     programs.hyprland.enable = false;
     programs.fish.enable = true;
     programs.mtr.enable = true;

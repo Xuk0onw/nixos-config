@@ -1,15 +1,24 @@
 { ... }:
 
 {
-  flake.modules.homeManager.fish = { ... }:
+  flake.modules.homeManager.fish = { pkgs, ... }:
 
   {
+    home.packages = [ pkgs.grc ];
+
     programs.direnv = {
       enable = true;
       nix-direnv.enable = true;
     };
     programs.fish = {
       enable = true;
+
+      plugins = with pkgs.fishPlugins; [
+        { name = "git-abbr"; src = git-abbr; }
+        { name = "done"; src = done; }
+        { name = "autopair"; src = autopair; }
+        { name = "grc"; src = grc; }
+      ];
 
       shellAliases = {
         ll = "eza -l";

@@ -2,9 +2,9 @@
   description = "Xjle NixOS";
 
   outputs =
-    { self, ... }@args:
+    args@{ self, ... }:
     let
-      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
+      pins = (import ./.tack) { overrides = args.tackOverrides or { }; };
     in
-      inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
+      pins.flake-parts.lib.mkFlake { inputs = args // pins; } (pins.import-tree ./modules);
 }

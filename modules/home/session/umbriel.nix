@@ -10,7 +10,7 @@ let
 
     programs.umbriel = {
       enable = true;
-      settings = ./config/umbriel/config.toml;
+      settings = ../config/umbriel/config.toml;
     };
 
     # iNiR's user-owned settings file; the 10-80 files and noctalia.toml stay runtime-managed
@@ -23,7 +23,7 @@ let
           (if desktopBinds then ''"Ctrl+Space" = "spawn qs ipc call launcher open"'' else "")
           (if desktopBinds then ''"Mod+D" = "spawn sh -c 'pkill -x rofi || ~/.config/rofi/launchers/type-6/launcher.sh'"'' else "")
         ]
-        (builtins.readFile ./config/umbriel/90-user-extra.toml);
+        (builtins.readFile ../config/umbriel/90-user-extra.toml);
   };
 in
 {

@@ -17,7 +17,7 @@
         nixpkgs.useGlobalPackages = true;
 
         # craftzdog's lua utils (icons, lualine components, tabline, lazygit, editor helpers)
-        extraFiles."lua/craftzdog".source = ./config/nvim/lua/craftzdog;
+        extraFiles."lua/craftzdog".source = ../config/nvim/lua/craftzdog;
 
         extraPlugins = with pkgs.vimPlugins; [
           solarized-osaka-nvim
@@ -661,7 +661,7 @@
         plugins.codecompanion = {
           enable = true;
           settings = {
-            adapters.http.extend.ollama.schema.model.default = "fredrezones55/Gemma-4-Uncensored-HauhauCS-Aggressive:e4b";
+            adapters.http.extend.ollama.schema.model.default = "qwen3.5:9b-q4_K_M";
             strategies.chat.adapter = "ollama";
           };
         };
