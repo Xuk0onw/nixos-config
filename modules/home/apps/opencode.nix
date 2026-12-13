@@ -30,10 +30,27 @@
     # EGM: whole bundle (skills + agents/ personas + resources/). Skills-only
     # copies break it — skills read agents/ and resources/ at run time.
     xdg.configFile."opencode/egm-bundle".source = "${inputs.egm}";
+    xdg.configFile."opencode/skills/design-taste-frontend".source =
+      "${inputs.taste-skill}/skills/taste-skill";
+    xdg.configFile."opencode/skills/web-design-guidelines".source =
+      "${inputs.web-agent-skills}/skills/web-design-guidelines";
+    xdg.configFile."opencode/skills/playwright-cli".source =
+      "${inputs.playwright-cli-skills}/skills/playwright-cli";
+    xdg.configFile."opencode/imagegen-bundle".source = "${inputs.imagegen-skills}";
+    xdg.configFile."opencode/design-md".source = "${inputs.awesome-design-md}/design-md";
     home.file.".impeccable/bin/impeccable".source = "${engine}/bin/impeccable";
+
+    home.sessionVariables.CHROME_PATH =
+      "${inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/helium";
 
     home.packages = with pkgs; [
       uv
+      nodejs
+      # The shared playwright wrapper already provides `playwright cli`.
+      (writeShellScriptBin "playwright-cli" ''
+        export PLAYWRIGHT_MCP_BROWSER=chromium
+        exec playwright cli "$@"
+      '')
     ];
   };
 }

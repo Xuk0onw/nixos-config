@@ -130,3 +130,23 @@ nixpkgs = "nixpkgs"
 [inputs.egm]
 url = "github:google/elephant-goldfish-model"
 type = "fetch"
+
+[inputs.taste-skill]
+url = "github:Leonxlnx/taste-skill"
+type = "fetch"
+
+[inputs.web-agent-skills]
+url = "github:vercel-labs/agent-skills"
+type = "fetch"
+
+[inputs.imagegen-skills]
+url = "github:Leonxlnx/imagegen-skills"
+type = "fetch"
+
+[inputs.awesome-design-md]
+url = "github:VoltAgent/awesome-design-md"
+type = "fetch"
+
+[inputs.playwright-cli-skills]
+url = "github:microsoft/playwright-cli"
+type = "fetch"

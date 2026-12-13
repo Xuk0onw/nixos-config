@@ -39,7 +39,7 @@
           },
           "limit": {
             "context": 32768,
-            "output": 16384
+            "output": 8192
           }
         },
         "gemma4:e2b": {
@@ -48,7 +48,7 @@
             "tools": true
           },
           "limit": {
-            "context": 8192,
+            "context": 32768,
             "output": 4096
           }
         }
@@ -92,28 +92,8 @@
     { "action": "shell", "resource": ":(){:|:&};:", "effect": "deny" }
   ],
   // === MCP Servers ===
-  // Heavy servers disabled: their tool schemas overwhelm small local models.
-  // Set "disabled": false when using cloud models for web/Next.js work.
   "mcp": {
     "servers": {
-      "next-devtools": {
-        "type": "local",
-        "command": [
-          "npx",
-          "-y",
-          "next-devtools-mcp@latest"
-        ],
-        "disabled": true
-      },
-      "chrome-devtools": {
-        "type": "local",
-        "command": [
-          "npx",
-          "-y",
-          "chrome-devtools-mcp@latest"
-        ],
-        "disabled": true
-      },
       "context7": {
         "type": "remote",
         "url": "https://mcp.context7.com/mcp"
@@ -127,20 +107,28 @@
       }
     }
   },
-  // === EGM (Elephant Goldfish) ===
-  // Skills live in the pinned bundle (see opencode.nix); all 9 are
-  // disable-model-invocation, so load explicitly, e.g. @egm-review.
+  // === Bundled Skills ===
   "skills": [
-    "~/.config/opencode/egm-bundle/skills"
+    "~/.config/opencode/egm-bundle/skills",
+    "~/.config/opencode/imagegen-bundle/skills"
   ],
+  "references": {
+    "design-md": {
+      "path": "~/.config/opencode/design-md",
+      "description": "Reference DESIGN.md examples for visual direction; choose one deliberately for a website project."
+    }
+  },
   // === Agent Overrides ===
   "agents": {
+    "build": {
+      "model": "opencode/muse-ember-1.1-free#high"
+    },
     // Replaces V1 small_model (title generation).
     "title": {
-      "model": "opencode/hy4-flash-free"
+      "model": "opencode/nemotron-3.5-lightning-free"
     },
     "plan": {
-      "model": "opencode/deepseek-v4.1-flash-free",
+      "model": "opencode/muse-ember-1.1-free#high",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "*", "effect": "deny" },
@@ -161,7 +149,7 @@
     },
     "security": {
       "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free",
+      "model": "opencode/deepseek-v4.1-flash-free#high",
       "description": "Security auditor - scans for vulnerabilities using Snyk tools (SCA, SAST, IaC, container). Read-only, reports findings without modification.",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" }
@@ -169,7 +157,7 @@
     },
     "test-writer": {
       "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free",
+      "model": "opencode/deepseek-v4.1-flash-free#high",
       "description": "Test specialist - generates comprehensive unit, integration, and e2e tests. Can only write to test files.",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
@@ -181,12 +169,43 @@
     },
     "docs": {
       "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free",
+      "model": "opencode/flint-v1.1-free",
       "description": "Documentation writer - generates and updates markdown docs, READMEs, and guides. Can only write to .md/.mdx files.",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "**/*.md", "effect": "allow" },
         { "action": "edit", "resource": "**/*.mdx", "effect": "allow" }
+      ]
+    },
+    "nix-audit": {
+      "mode": "subagent",
+      "model": "opencode/subq-savant-1.4-free#high",
+      "description": "Read-only auditor for /etc/nixos: checks aspect wiring, host boundaries, and AGENTS.md rules before rebuilding.",
+      "system": "Audit the /etc/nixos flake without editing or delegating. First read /etc/nixos/AGENTS.md for current rules and known gotchas. Inspect git status, unstaged and staged diffs, touched files, and their aggregators. Check that options live inside the correct flake.modules aspect, each aspect is enabled through the host import chain, host-only settings stay on the correct host, and new Nix files are tracked. Flag changes to generated or tack-managed files according to AGENTS.md. Do not duplicate every repository rule in your report; report only concrete problems with file:line, impact, and a suggested fix. If nothing is wrong, say so. Report inaccessible evidence as an incomplete review. Do not run eval, build, rebuild, activation, or update commands.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "git status", "effect": "allow" },
+        { "action": "shell", "resource": "git status *", "effect": "allow" },
+        { "action": "shell", "resource": "git diff", "effect": "allow" },
+        { "action": "shell", "resource": "git diff *", "effect": "allow" },
+        { "action": "shell", "resource": "git log *", "effect": "allow" },
+        { "action": "shell", "resource": "git show *", "effect": "allow" }
+      ]
+    },
+    "nix-eval": {
+      "mode": "subagent",
+      "model": "opencode/deepseek-v4.1-flash-free#low",
+      "description": "Validates /etc/nixos with hostname and full configuration eval checks for desktop and thinkpad. Never rebuilds or activates.",
+      "system": "Validate /etc/nixos without editing or delegating. First read /etc/nixos/AGENTS.md. Run the four permitted nix eval commands: desktop networking.hostName must be nixos, thinkpad networking.hostName must be thinkpad, and both system.build.toplevel.drvPath evaluations must succeed. Continue checking the other host if one fails. Never build, rebuild, activate, update inputs, stage files, or use sudo. Evaluation can fetch inputs and write Nix caches but must not activate the system. Untracked new Nix files are excluded from the flake, so a passing eval does not validate them. Report pass/fail for each check, failing commands with exit status and relevant error lines, and a concise verdict. If any check could not run, report validation as incomplete rather than passed.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "nix eval --raw /etc/nixos#nixosConfigurations.desktop.config.networking.hostName", "effect": "allow" },
+        { "action": "shell", "resource": "nix eval --raw /etc/nixos#nixosConfigurations.thinkpad.config.networking.hostName", "effect": "allow" },
+        { "action": "shell", "resource": "nix eval --raw /etc/nixos#nixosConfigurations.desktop.config.system.build.toplevel.drvPath", "effect": "allow" },
+        { "action": "shell", "resource": "nix eval --raw /etc/nixos#nixosConfigurations.thinkpad.config.system.build.toplevel.drvPath", "effect": "allow" }
       ]
     },
     // EGM Goldfish reviewers: fresh-context, read-only (read+glob only, grep
@@ -195,6 +214,7 @@
     // No egm-synthesizer/bootstrap-orchestrator: parent synthesizes directly.
     "egm-zoom-out": {
       "mode": "subagent",
+      "model": "opencode/subq-savant-1.4-free#high",
       "description": "EGM reviewer - skeptical architect (simplicity, YAGNI, reuse). Read-only.",
       "system": "Read ~/.config/opencode/egm-bundle/agents/zoom_out.md before the target and any standard path the parent passes; follow it exactly. Return findings to the caller only. Never write, edit, delegate, or guess missing files; report inaccessible required files as an incomplete review.",
       "permissions": [
@@ -223,6 +243,7 @@
     },
     "egm-design": {
       "mode": "subagent",
+      "model": "opencode/subq-savant-1.4-free#high",
       "description": "EGM reviewer - hostile design critic (architecture, scale, economics, risks). Read-only.",
       "system": "Read ~/.config/opencode/egm-bundle/agents/design_critic.md before the target and any standard path the parent passes; follow it exactly. Return findings to the caller only. Never write, edit, delegate, or guess missing files; report inaccessible required files as an incomplete review.",
       "permissions": [
@@ -265,6 +286,7 @@
     },
     "egm-implementation-readiness": {
       "mode": "subagent",
+      "model": "opencode/muse-ember-1.1-free#high",
       "description": "EGM reviewer - implementation-readiness auditor (unambiguous, actionable plans). Read-only.",
       "system": "Read ~/.config/opencode/egm-bundle/agents/implementation_readiness.md before the target and any standard path the parent passes; follow it exactly. Return findings to the caller only. Never write, edit, delegate, or guess missing files; report inaccessible required files as an incomplete review.",
       "permissions": [

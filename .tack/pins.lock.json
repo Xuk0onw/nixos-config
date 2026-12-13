@@ -1,11 +1,13 @@
 {
   "$declared": {
+    "awesome-design-md": "github:VoltAgent/awesome-design-md",
     "devshell": "github:numtide/devshell",
     "dms": "github:duxlabs-dev/dux-shell/stable",
     "egm": "github:google/elephant-goldfish-model",
     "flake-parts": "github:hercules-ci/flake-parts",
     "helium": "github:schembriaiden/helium-browser-nix-flake",
     "home-manager": "github:nix-community/home-manager",
+    "imagegen-skills": "github:Leonxlnx/imagegen-skills",
     "impeccable": "github:pbakaus/impeccable",
     "import-tree": "github:vic/import-tree",
     "inir": "github:snowarch/iNiR",
@@ -17,12 +19,28 @@
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "nixvim": "github:nix-community/nixvim",
     "noctalia": "github:noctalia-dev/noctalia/cachix",
+    "playwright-cli-skills": "github:microsoft/playwright-cli",
     "qylock": "github:Darkkal44/qylock",
     "release": "github:liixini/skwd-wall/nix",
     "skwd-wall": "github:liixini/skwd-wall",
+    "taste-skill": "github:Leonxlnx/taste-skill",
     "treefmt-nix": "github:numtide/treefmt-nix",
     "umbriel": "github:noctalia-dev/umbriel",
+    "web-agent-skills": "github:vercel-labs/agent-skills",
     "zen-browser": "github:0xc000022070/zen-browser-flake"
+  },
+  "awesome-design-md": {
+    "type": "github",
+    "owner": "VoltAgent",
+    "repo": "awesome-design-md",
+    "rev": "f263c872e7ca1d41581cfee762df0017ce9018cc",
+    "narHash": "sha256-CWjevG5CLlaoJ8UmaeTNwdTuMH8q3chbRBIxUvAyXf4=",
+    "lastModified": 1796987938,
+    "archive": {
+      "hash": "sha256-GE+DH7VdBGHVQ4sp2Dlq8owftfqcG7gXFogbpgnDYQQ=",
+      "outHash": "sha256-rP5Cu952wi9hFKrJJAquIsdQHPx9d7zWMql7bJL/Png="
+    },
+    "public": true
   },
   "devshell": {
     "type": "github",
@@ -79,6 +97,19 @@
     "rev": "e07373d2912055ee814b53067971ab098ac153d6",
     "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
     "lastModified": 1797138132,
+    "public": true
+  },
+  "imagegen-skills": {
+    "type": "github",
+    "owner": "Leonxlnx",
+    "repo": "imagegen-skills",
+    "rev": "beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e",
+    "narHash": "sha256-Lpfmuvjokw2eHm/N49W7EpII0it5vHQr/zDPnJJoOu4=",
+    "lastModified": 1792388646,
+    "archive": {
+      "hash": "sha256-ae2mYvAUYge/YvVD3J7jCgQjb3u8IOR7scgZEYUHaPQ=",
+      "outHash": "sha256-KseErzO/F8WigI08ZjT6kLMZmH3ZYksjrrQFeUWc5uU="
+    },
     "public": true
   },
   "impeccable": {
@@ -181,6 +212,19 @@
     "lastModified": 1797024899,
     "public": true
   },
+  "playwright-cli-skills": {
+    "type": "github",
+    "owner": "microsoft",
+    "repo": "playwright-cli",
+    "rev": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
+    "narHash": "sha256-QU3fsjBJeyiLiOxK/AukHuSJ+rc6Bd8ww7T2bN+8rLc=",
+    "lastModified": 1796941442,
+    "archive": {
+      "hash": "sha256-pell9OLbsSf9FGdgmdq9Zsl6nEF4dD+Mbb+Fqn8VrK8=",
+      "outHash": "sha256-L1Ld4Jfs5OjnT7uGu4NPPkkeVL9KgnD0+xdJQi2DLQs="
+    },
+    "public": true
+  },
   "qylock": {
     "type": "github",
     "owner": "Darkkal44",
@@ -207,6 +251,19 @@
     "lastModified": 1796711483,
     "public": true
   },
+  "taste-skill": {
+    "type": "github",
+    "owner": "Leonxlnx",
+    "repo": "taste-skill",
+    "rev": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "narHash": "sha256-22LVY5lODS5L+Oj69bf9zENZNwoBjA05SmM054F+O4Y=",
+    "lastModified": 1795737489,
+    "archive": {
+      "hash": "sha256-qBKgwyeVhAPNqnA816r6BRnEG2W3ZO5278gy5YWIqII=",
+      "outHash": "sha256-87hHMaLy51M9hgQPApZECUglXlNHchhJ80CtXlBEQT8="
+    },
+    "public": true
+  },
   "treefmt-nix": {
     "type": "github",
     "owner": "numtide",
@@ -223,6 +280,19 @@
     "rev": "6475cee1b1d4739e6478299ede98d59829581f39",
     "narHash": "sha256-+8mR2hSroMYv28gm1beQXJvBRQCTkQtL0v0qn4jR8uc=",
     "lastModified": 1797126645,
+    "public": true
+  },
+  "web-agent-skills": {
+    "type": "github",
+    "owner": "vercel-labs",
+    "repo": "agent-skills",
+    "rev": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "narHash": "sha256-Rb5i3wzD1HGmRdugEaF2CumdKrvGhL836EwHmWmFawQ=",
+    "lastModified": 1796992437,
+    "archive": {
+      "hash": "sha256-ycr/opKG+/4EsOPthLl4Shk1MD+BorNks9h3MtC4+ng=",
+      "outHash": "sha256-vsXe3Eo8TqHbsgOIGrqH/5Y/qCYimk5j1xw/VFVomI0="
+    },
     "public": true
   },
   "zen-browser": {
