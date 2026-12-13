@@ -263,11 +263,12 @@ binds {
     Mod+Shift+Equal { set-window-height "+10%"; }
 
     Mod+V       { toggle-window-floating; }
-    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Super+Shift+V { spawn "@TERMINAL@" "-e" "nvim"; }
 
     Mod+W { spawn "zen-beta"; }
     Mod+Shift+W { spawn "helium"; }
     Mod+S { spawn "steam"; }
+    Super+Z { spawn "zed"; }
     Mod+Ctrl+W { toggle-column-tabbed-display; }
     Mod+A hotkey-overlay-title="Skwd-wall" { spawn "skwd-wall-v2"; }
 

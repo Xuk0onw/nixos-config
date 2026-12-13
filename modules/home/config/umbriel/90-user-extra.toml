@@ -60,9 +60,11 @@
 "Mod+F" = "window-toggle-maximize"
 "Mod+Shift+F" = "window-toggle-fullscreen"
 "Mod+V" = "window-toggle-floating"
+"Super+Shift+V" = "spawn @TERMINAL@ -e nvim"
 "Mod+W" = "spawn zen-beta"
 "Mod+Shift+W" = "spawn helium"
 "Mod+S" = "spawn steam"
+"Super+Z" = "spawn zed"
 "Mod+A" = "spawn skwd-wall-v2"
 @ROFI_BIND@
 "Ctrl+Shift+Escape" = "spawn @TERMINAL@ -e btop"
