@@ -31,7 +31,9 @@
         export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1
         exec ${playwright-test}/bin/playwright "$@"
       '')
-      libreoffice-stable
+      (onlyoffice-desktopeditors.override {
+        extraFontPackages = [ corefonts vista-fonts liberation_ttf ];
+      })
       qalculate-gtk
       vscodium
       tuios

@@ -126,3 +126,7 @@ url = "github:numtide/treefmt-nix"
 
 [inputs.treefmt-nix.follows]
 nixpkgs = "nixpkgs"
+
+[inputs.egm]
+url = "github:google/elephant-goldfish-model"
+type = "fetch"

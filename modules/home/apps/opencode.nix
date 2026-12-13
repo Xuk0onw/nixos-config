@@ -27,6 +27,9 @@
       "${inputs.mattpocock-skills}/skills/engineering/diagnosing-bugs";
     xdg.configFile."opencode/skills/codebase-design".source =
       "${inputs.mattpocock-skills}/skills/engineering/codebase-design";
+    # EGM: whole bundle (skills + agents/ personas + resources/). Skills-only
+    # copies break it — skills read agents/ and resources/ at run time.
+    xdg.configFile."opencode/egm-bundle".source = "${inputs.egm}";
     home.file.".impeccable/bin/impeccable".source = "${engine}/bin/impeccable";
 
     home.packages = with pkgs; [
