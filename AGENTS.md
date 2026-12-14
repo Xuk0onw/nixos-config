@@ -5,6 +5,11 @@ Personal NixOS flake for `xjle`, with integrated Home Manager. Flake target
 
 ## Verification and activation
 
+- Delegate every `nix eval` command to the `nix-eval` subagent; other agents
+  must not run it directly. Pass the requested attributes, hosts, and expected
+  results. If the subagent is unavailable or blocked, report that instead of
+  falling back to direct execution. `nix-eval` itself runs the commands without
+  delegating again.
 - Full module evaluation without building or activating:
   `nix eval --raw /etc/nixos#nixosConfigurations.desktop.config.system.build.toplevel.drvPath`.
   Substitute `thinkpad` for the other host; check both for shared changes.

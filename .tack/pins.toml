@@ -150,3 +150,7 @@ type = "fetch"
 [inputs.playwright-cli-skills]
 url = "github:microsoft/playwright-cli"
 type = "fetch"
+
+[inputs.emil-skills]
+url = "github:emilkowalski/skills?rev=8660acef2380863cd8a6f40febd208e4f396d0d2"
+type = "fetch"

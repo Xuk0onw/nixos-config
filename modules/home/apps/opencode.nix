@@ -36,6 +36,17 @@
       "${inputs.web-agent-skills}/skills/web-design-guidelines";
     xdg.configFile."opencode/skills/playwright-cli".source =
       "${inputs.playwright-cli-skills}/skills/playwright-cli";
+    xdg.configFile."opencode/skills/animate".source = "${inputs.emil-skills}/skills/animate";
+    xdg.configFile."opencode/skills/review-animations".source =
+      "${inputs.emil-skills}/skills/review-animations";
+    xdg.configFile."opencode/skills/animation-performance".source =
+      "${inputs.emil-skills}/skills/animation-performance";
+    xdg.configFile."opencode/skills/gestures".source = "${inputs.emil-skills}/skills/gestures";
+    xdg.configFile."opencode/skills/learn-taste".source = "${inputs.emil-skills}/skills/learn-taste";
+    # Required sibling references from the animation skills.
+    xdg.configFile."opencode/skills/pick-ui-library".source =
+      "${inputs.emil-skills}/skills/pick-ui-library";
+    xdg.configFile."opencode/skills/choreograph".source = "${inputs.emil-skills}/skills/choreograph";
     xdg.configFile."opencode/imagegen-bundle".source = "${inputs.imagegen-skills}";
     xdg.configFile."opencode/design-md".source = "${inputs.awesome-design-md}/design-md";
     home.file.".impeccable/bin/impeccable".source = "${engine}/bin/impeccable";

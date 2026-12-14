@@ -6,7 +6,8 @@
   // === Plugins ===
   "plugins": [
     "@dietrichgebert/ponytail",
-    "@cortexkit/opencode-magic-context@latest"
+    "@cortexkit/opencode-magic-context@latest",
+    "opencode-prompt-enhancer@1.0.4"
   ],
   // Magic Context manages context itself; built-in compaction must be off.
   "compaction": {
@@ -197,15 +198,12 @@
     "nix-eval": {
       "mode": "subagent",
       "model": "opencode/deepseek-v4.1-flash-free#low",
-      "description": "Validates /etc/nixos with hostname and full configuration eval checks for desktop and thinkpad. Never rebuilds or activates.",
-      "system": "Validate /etc/nixos without editing or delegating. First read /etc/nixos/AGENTS.md. Run the four permitted nix eval commands: desktop networking.hostName must be nixos, thinkpad networking.hostName must be thinkpad, and both system.build.toplevel.drvPath evaluations must succeed. Continue checking the other host if one fails. Never build, rebuild, activate, update inputs, stage files, or use sudo. Evaluation can fetch inputs and write Nix caches but must not activate the system. Untracked new Nix files are excluded from the flake, so a passing eval does not validate them. Report pass/fail for each check, failing commands with exit status and relevant error lines, and a concise verdict. If any check could not run, report validation as incomplete rather than passed.",
+      "description": "Runs all delegated nix eval work for /etc/nixos, including focused option checks and full desktop/thinkpad configuration validation. Never rebuilds or activates.",
+      "system": "Run delegated nix eval checks for /etc/nixos without editing or delegating again. First read /etc/nixos/AGENTS.md. Run the caller's requested attributes and hosts, and compare results with supplied expectations. For general validation with no specific checks requested, check networking.hostName (desktop must be nixos, thinkpad must be thinkpad) and system.build.toplevel.drvPath on both hosts. Full validation of shared changes must cover both hosts; focused checks alone are not full validation. Use --raw for strings and --json for other values. Continue independent checks after a failure. Never build, rebuild, activate, update inputs, stage files, or use sudo. Do not use --impure or evaluation flags/expressions that execute builds or external commands. Evaluation can fetch inputs and write Nix caches but must not activate the system. Untracked new Nix files are excluded from the flake, so a passing eval does not validate them. Report each command, pass/fail, relevant results, exit status and relevant error lines for failures, and a concise verdict. If a check could not run, report validation as incomplete rather than passed.",
       "permissions": [
         { "action": "*", "resource": "*", "effect": "deny" },
         { "action": "read", "resource": "*", "effect": "allow" },
-        { "action": "shell", "resource": "nix eval --raw /etc/nixos#nixosConfigurations.desktop.config.networking.hostName", "effect": "allow" },
-        { "action": "shell", "resource": "nix eval --raw /etc/nixos#nixosConfigurations.thinkpad.config.networking.hostName", "effect": "allow" },
-        { "action": "shell", "resource": "nix eval --raw /etc/nixos#nixosConfigurations.desktop.config.system.build.toplevel.drvPath", "effect": "allow" },
-        { "action": "shell", "resource": "nix eval --raw /etc/nixos#nixosConfigurations.thinkpad.config.system.build.toplevel.drvPath", "effect": "allow" }
+        { "action": "shell", "resource": "nix eval *", "effect": "allow" }
       ]
     },
     // EGM Goldfish reviewers: fresh-context, read-only (read+glob only, grep
