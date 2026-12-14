@@ -44,7 +44,6 @@
           shiftwidth = 2;
           expandtab = true;
           smartindent = true;
-          swapfile = false;
           guicursor = "";
           ignorecase = true;
           scrolloff = 10;
@@ -106,9 +105,9 @@
 
         autoCmd = [
           {
-            event = "BufWritePost";
-            pattern = "*.kdl";
-            command = "!kdlfmt -i %";
+            event = "FileType";
+            pattern = "markdown";
+            command = "setlocal wrap linebreak";
           }
           # craftzdog autocmds
           {
@@ -155,7 +154,16 @@
           };
         };
 
-        plugins.render-markdown.enable = true;
+        plugins.render-markdown = {
+          enable = true;
+          settings = {
+            heading.sign = false;
+            code = {
+              sign = false;
+              highlight_language = "RenderMarkdownCodeFallback";
+            };
+          };
+        };
 
         plugins.luasnip = {
           enable = true;
@@ -296,7 +304,7 @@
                 {
                   icon = " ";
                   desc = "Find File              ";
-                  action = "Telescope find_files";
+                  action = "Yazi cwd";
                   key = "f";
                 }
                 {
@@ -310,11 +318,6 @@
           };
         };
 
-        plugins.indent-blankline = {
-          enable = true;
-          settings.exclude.filetypes = [ "dashboard" ];
-        };
-
         plugins.neoscroll = {
           enable = true;
           settings = {
@@ -325,39 +328,6 @@
               "<C-d>"
             ];
             duration_multiplier = 0.5;
-          };
-        };
-
-        plugins.notify = {
-          enable = true;
-          settings = {
-            background_colour = "#000000";
-            render = "compact";
-            stages = "fade";
-            timeout = 2000;
-            max_width = 60;
-          };
-        };
-
-        plugins.telescope = {
-          enable = true;
-          keymaps = {
-            "<leader>ff" = {
-              action = "find_files";
-              options.desc = "Telescope Find Files";
-            };
-            "<leader>fg" = {
-              action = "live_grep";
-              options.desc = "Telescope Live Grep";
-            };
-            "<leader>fb" = {
-              action = "buffers";
-              options.desc = "Telescope Buffers";
-            };
-            "<leader>fh" = {
-              action = "help_tags";
-              options.desc = "Telescope Help";
-            };
           };
         };
 
@@ -388,6 +358,10 @@
 
         plugins.yazi = {
           enable = true;
+          settings = {
+            floating_window_scaling_factor = 1.0;
+            yazi_floating_window_border = "none";
+          };
         };
 
         plugins.treesitter = {
@@ -468,7 +442,6 @@
               enable = true;
               settings.formatting.command = [ "nixpkgs-fmt" ];
             };
-            nil_ls.enable = true;
             ts_ls.enable = true;
             bashls.enable = true;
             pyright.enable = true;
@@ -480,10 +453,7 @@
                 "qml"
               ];
             };
-            tinymist = {
-              enable = true;
-              filetypes = [ "typ" ];
-            };
+            tinymist.enable = true;
             texlab.enable = true;
             lua_ls = {
               enable = true;
@@ -630,9 +600,12 @@
                   lua = { "stylua" },
                   sh = { "shfmt" },
                   fish = { "fish_indent" },
+                  kdl = { "kdlfmt" },
                 }
               end)()
             '';
+            formatters.kdlfmt.command = "kdlfmt";
+            formatters.kdlfmt.args = [ "format" "--stdin" ];
             formatters.oxfmt.require_cwd = true;
             format_on_save.__raw = ''
               function(bufnr)
@@ -653,7 +626,7 @@
         plugins.mini-surround.enable = true;
         plugins.mini-ai.enable = true;
         plugins.mini-comment.enable = true;
-        plugins.illuminate.enable = true;
+        plugins.mini.enable = true;
         plugins.lsp-signature.enable = true;
         plugins.yanky.enable = true;
         plugins.diffview.enable = true;
@@ -869,11 +842,80 @@
               },
             },
           })
+
+          -- Follow the Noctalia/skwd-wall palette (same source as Yazi's flavor)
+          do
+            local f = io.open(vim.fn.expand("~/.cache/skwd-wall-v2/scheme.json"), "r")
+            local scheme = nil
+            if f then
+              local ok, decoded = pcall(vim.json.decode, f:read("*a"))
+              f:close()
+              if ok then scheme = decoded end
+            end
+            if scheme and scheme.base16 and scheme.is_dark_mode ~= false then
+              local p, hl = scheme.base16, vim.api.nvim_set_hl
+              require("mini.base16").setup({ palette = p, use_cterm = false })
+              hl(0, "Normal", { fg = p.base05, bg = "NONE" })
+              hl(0, "NormalFloat", { bg = "NONE" })
+              hl(0, "SignColumn", { bg = "NONE" })
+              for level = 1, 6 do
+                hl(0, "RenderMarkdownH" .. level .. "Bg", { bg = "NONE" })
+              end
+              hl(0, "RenderMarkdownCode", { bg = "NONE" })
+              hl(0, "RenderMarkdownCodeInline", { fg = p.base05, bg = "NONE" })
+              hl(0, "RenderMarkdownCodeInfo", { fg = p.base05, bg = "NONE" })
+              hl(0, "RenderMarkdownCodeFallback", { fg = p.base0D, bg = "NONE" })
+              hl(0, "EndOfBuffer", { fg = p.base00 })
+              hl(0, "InclineNormal", { fg = p.base05, bg = p.base01 })
+              hl(0, "BufferLineFill", { bg = p.base01 })
+              hl(0, "BufferLineBackground", { fg = p.base04, bg = p.base01 })
+              hl(0, "BufferLineBuffer", { fg = p.base04, bg = p.base01 })
+              hl(0, "BufferLineBufferSelected", { fg = p.base05, bg = p.base02, bold = true })
+              hl(0, "BufferLineSeparator", { fg = p.base01, bg = p.base01 })
+              hl(0, "BufferLineSeparatorSelected", { fg = p.base02, bg = p.base02 })
+              hl(0, "BufferLineModified", { fg = p.base09, bg = p.base01 })
+              hl(0, "BufferLineModifiedSelected", { fg = p.base09, bg = p.base02 })
+              -- Clear chrome backgrounds without losing the theme's foregrounds and styles.
+              for _, group in ipairs({
+                "NormalNC", "LineNr", "LineNrAbove", "LineNrBelow", "CursorLineNr", "FoldColumn", "Folded",
+                "CursorLine", "CursorLineSign", "CursorLineFold",
+                "StatusLine", "StatusLineNC", "TabLine", "TabLineFill", "TabLineSel",
+                "InclineNormal", "InclineNormalNC",
+                "BufferLineFill", "BufferLineBackground", "BufferLineBuffer",
+                "BufferLineBufferSelected", "BufferLineSeparator", "BufferLineSeparatorSelected",
+                "BufferLineModified", "BufferLineModifiedSelected",
+              }) do
+                local highlight = vim.api.nvim_get_hl(0, { name = group, link = false })
+                highlight.bg, highlight.ctermbg = nil, nil
+                hl(0, group, highlight)
+              end
+              -- lualine theme from the palette, keeping the configured sections
+              local cfg = require("lualine").get_config()
+              cfg.options.theme = {
+                normal = {
+                  a = { bg = p.base0D, fg = p.base00, gui = "bold" },
+                  b = { bg = "NONE", fg = p.base05 },
+                  c = { bg = "NONE", fg = p.base05 },
+                },
+                insert = { a = { bg = p.base0B, fg = p.base00, gui = "bold" } },
+                visual = { a = { bg = p.base0E, fg = p.base00, gui = "bold" } },
+                replace = { a = { bg = p.base08, fg = p.base00, gui = "bold" } },
+                command = { a = { bg = p.base0A, fg = p.base00, gui = "bold" } },
+                inactive = {
+                  a = { bg = "NONE", fg = p.base04 },
+                  b = { bg = "NONE", fg = p.base04 },
+                  c = { bg = "NONE", fg = p.base04 },
+                },
+              }
+              require("lualine").setup(cfg)
+            else
+              vim.cmd.colorscheme("tokyonight")
+            end
+          end
         '';
 
         plugins.harpoon = {
           enable = true;
-          enableTelescope = true;
         };
 
         plugins.typst-preview = {
@@ -1021,10 +1063,13 @@
             };
           }
           {
-            mode = "n";
+            mode = [
+              "n"
+              "x"
+            ];
             key = "<leader>lf";
-            action = "<cmd>lua vim.lsp.buf.format()<CR>";
-            options.desc = "LSP Format";
+            action.__raw = "function() require('conform').format() end";
+            options.desc = "Format";
           }
           {
             mode = "n";
@@ -1035,7 +1080,7 @@
           {
             mode = "n";
             key = "<leader>l";
-            action = "<cmd>lua require('notify').dismiss({ silent = true, pending = true })<CR>";
+            action.__raw = "function() Snacks.notifier.hide() end";
             options.desc = "Dismiss Notifications";
           }
           {
@@ -1306,15 +1351,6 @@
             options.desc = "Rename (live preview)";
           }
           {
-            mode = [
-              "n"
-              "x"
-            ];
-            key = "<leader>lF";
-            action.__raw = "function() require('conform').format() end";
-            options.desc = "Format (conform)";
-          }
-          {
             mode = "n";
             key = "<leader>cl";
             action.__raw = "function() require('snacks').picker.lsp_config() end";
@@ -1337,6 +1373,30 @@
             key = ";r";
             action.__raw = "function() require('snacks').picker.grep() end";
             options.desc = "Live grep (snacks)";
+          }
+          {
+            mode = "n";
+            key = "<leader>ff";
+            action.__raw = "function() require('snacks').picker.files() end";
+            options.desc = "Find Files (snacks)";
+          }
+          {
+            mode = "n";
+            key = "<leader>fg";
+            action.__raw = "function() require('snacks').picker.grep() end";
+            options.desc = "Live Grep (snacks)";
+          }
+          {
+            mode = "n";
+            key = "<leader>fb";
+            action.__raw = "function() require('snacks').picker.buffers() end";
+            options.desc = "Buffers (snacks)";
+          }
+          {
+            mode = "n";
+            key = "<leader>fh";
+            action.__raw = "function() require('snacks').picker.help() end";
+            options.desc = "Help (snacks)";
           }
           {
             mode = "n";

@@ -21,6 +21,7 @@
       ];
 
       shellAliases = {
+        ncg = "sudo nix-collect-garbage -d";
         ll = "eza -l";
         ls = "eza";
         la = "eza -a";

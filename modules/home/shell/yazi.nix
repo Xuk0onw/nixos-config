@@ -7,6 +7,7 @@
       extraPackages = with pkgs; [ ouch wl-clipboard ripdrag allmytoes imagemagick ];
       settings = {
         mgr = {
+          ratio = [ 1 4 3 ];
           sort_by = "natural";
           sort_dir_first = true;
           show_hidden = true;
@@ -35,6 +36,47 @@
           ];
         };
       };
+      initLua = ''
+        -- Recolor Yatline bars from the Noctalia/skwd-wall palette (same scheme.json as Neovim)
+        do
+          local f = io.open((os.getenv("HOME") or "") .. "/.cache/skwd-wall-v2/scheme.json", "r")
+          local p = nil
+          if f then
+            local content = f:read("*a")
+            f:close()
+            if content and content:find('"is_dark_mode"%s*:%s*true') then
+              p = {}
+              for k, v in content:gmatch('"base(%x%x)"%s*:%s*"(#[0-9a-fA-F]+)"') do
+                p["base" .. k] = v
+              end
+              if p.base0D == nil then p = nil end
+            end
+          end
+          if p and Yatline and Yatline.config then
+            local cfg = Yatline.config
+            cfg.style_a = {
+              bg = p.base0D,
+              fg = p.base00,
+              bg_mode = { normal = p.base0D, select = p.base0D, un_set = p.base08 },
+            }
+            cfg.style_b = { bg = p.base02, fg = p.base05 }
+            cfg.style_c = { bg = p.base01, fg = p.base04 }
+            cfg.permissions_t_fg = p.base0D
+            cfg.permissions_r_fg = p.base0B
+            cfg.permissions_w_fg = p.base09
+            cfg.permissions_x_fg = p.base0C
+            cfg.permissions_s_fg = p.base04
+            cfg.selected.fg = p.base09
+            cfg.copied.fg = p.base0B
+            cfg.cut.fg = p.base08
+            cfg.files.fg = p.base0D
+            cfg.filtereds.fg = p.base0E
+            cfg.total.fg = p.base09
+            cfg.success.fg = p.base0B
+            cfg.failed.fg = p.base08
+          end
+        end
+      '';
       plugins = {
         git = {
           package = pkgs.yaziPlugins.git;
