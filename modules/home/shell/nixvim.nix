@@ -178,6 +178,10 @@
         plugins.which-key = {
           enable = true;
           settings.delay = 300;
+          settings.triggers = [
+            { __unkeyed-1 = "<auto>"; mode = "nixsotc"; }
+            { __unkeyed-1 = ";"; mode = "n"; }
+          ];
         };
 
         plugins.nui.enable = true;
@@ -622,7 +626,17 @@
         plugins.gitlinker.enable = true;
         plugins.trouble.enable = true;
 
-        plugins.flash.enable = true;
+        plugins.flash = {
+          enable = true;
+          settings.modes.char.keys = {
+            f = "f";
+            F = "F";
+            t = "t";
+            T = "T";
+            ";" = "<M-;>";
+            "," = ",";
+          };
+        };
         plugins.mini-surround.enable = true;
         plugins.mini-ai.enable = true;
         plugins.mini-comment.enable = true;
