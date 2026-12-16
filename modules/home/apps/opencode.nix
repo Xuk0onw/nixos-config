@@ -16,6 +16,34 @@
     };
   in
   {
+    programs.nixvim = {
+      extraPlugins = [ pkgs.vimPlugins.opencode-nvim ];
+      plugins.snacks.settings.input.enabled = true;
+      extraConfigLua = ''
+        local opencode_cmd = "opencode2"
+        local opencode_terminal_opts = { win = { position = "right", enter = false } }
+        vim.g.opencode_opts = {
+          server = {
+            start = function()
+              require("snacks.terminal").open(opencode_cmd, opencode_terminal_opts)
+            end,
+          },
+        }
+        vim.keymap.set("n", "<leader>Ot", function()
+          require("snacks.terminal").toggle(opencode_cmd, opencode_terminal_opts)
+        end, { desc = "Toggle OpenCode" })
+        vim.keymap.set({ "n", "x" }, "<leader>Oa", function()
+          require("opencode").ask("@this: ")
+        end, { desc = "Ask OpenCode about code" })
+        vim.keymap.set({ "n", "x" }, "<leader>Os", function()
+          require("opencode").select()
+        end, { desc = "OpenCode actions" })
+        vim.keymap.set("n", "<leader>Ob", function()
+          require("opencode").ask("@buffer: ")
+        end, { desc = "Ask OpenCode about buffer" })
+      '';
+    };
+
     xdg.configFile."opencode/opencode.jsonc".source = ../config/opencode/opencode.jsonc;
     xdg.configFile."opencode/skills/impeccable".source =
       "${inputs.impeccable}/.opencode/skills/impeccable";

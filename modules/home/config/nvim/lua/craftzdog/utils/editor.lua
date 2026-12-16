@@ -169,6 +169,45 @@ function M.toggle_formatter()
 	end
 end
 
+function M.setup_focus_scroll()
+	for _, direction in ipairs({ "Up", "Down", "Left", "Right" }) do
+		local key = "<ScrollWheel" .. direction .. ">"
+		vim.keymap.set({ "n", "v", "i", "t" }, key, function()
+			if vim.fn.getmousepos().winid == vim.api.nvim_get_current_win() then
+				return key
+			end
+			local cursor = vim.api.nvim_win_get_cursor(0)
+			local pos = vim.fn.screenpos(vim.api.nvim_get_current_win(), cursor[1], cursor[2] + 1)
+			if pos.row > 0 and pos.col > 0 then
+				-- Re-send inside the focused pane so terminal apps receive native mouse events.
+				vim.schedule(function()
+					vim.api.nvim_input_mouse("wheel", direction:lower(), "", 0, pos.row - 1, pos.col - 1)
+				end)
+			end
+			return ""
+		end, { expr = true, desc = "Scroll focused pane" })
+	end
+end
+
+function M.switch_terminal()
+	local target_type = vim.bo.buftype == "terminal" and "" or "terminal"
+	local wins = vim.api.nvim_tabpage_list_wins(0)
+	local previous = vim.fn.win_getid(vim.fn.winnr("#"))
+	if previous ~= 0 then
+		table.insert(wins, 1, previous)
+	end
+	for _, win in ipairs(wins) do
+		local buf = vim.api.nvim_win_get_buf(win)
+		if vim.bo[buf].buftype == target_type and vim.api.nvim_win_get_config(win).relative == "" then
+			vim.api.nvim_set_current_win(win)
+			if target_type == "terminal" then
+				vim.cmd.startinsert()
+			end
+			return
+		end
+	end
+end
+
 function M.yank_relative_path_with_line()
 	local path = vim.fn.expand("%:.") .. "#L" .. vim.fn.line(".")
 	vim.fn.setreg("+", path)

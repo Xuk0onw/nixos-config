@@ -69,7 +69,7 @@
           timeoutlen = 500;
           sidescrolloff = 8;
           clipboard = "unnamedplus";
-          mouse = "";
+          mouse = "a";
           foldmethod = "expr";
           foldexpr = "v:lua.vim.treesitter.foldexpr()";
           foldlevel = 99;
@@ -524,6 +524,7 @@
             notifier.enabled = true;
             statuscolumn.enabled = true;
             words.enabled = true;
+            terminal.win.position = "right";
             lazygit = {
               enabled = true;
               configure = true;
@@ -720,6 +721,7 @@
 
         extraConfigLua = ''
           require("livepreview.config").set({ picker = "snacks.picker" })
+          require("craftzdog.utils.editor").setup_focus_scroll()
 
           local signs = { Error = "󰅚 ", Warn = "󰀪 ", Hint = "󰌶 ", Info = " " }
           for type, icon in pairs(signs) do
@@ -1026,15 +1028,27 @@
           }
           {
             mode = "n";
-            key = "<S-Tab>";
+            key = "<C-Tab>";
             action.__raw = "function() require('harpoon'):list():next() end";
             options.desc = "Harpoon Next";
           }
           {
             mode = "n";
-            key = "<Tab>";
+            key = "<C-S-Tab>";
             action.__raw = "function() require('harpoon'):list():prev() end";
             options.desc = "Harpoon Prev";
+          }
+          {
+            mode = "n";
+            key = "<Tab>";
+            action.__raw = "function() require('craftzdog.utils.editor').switch_terminal() end";
+            options.desc = "Switch editor/terminal";
+          }
+          {
+            mode = "t";
+            key = "<Tab>";
+            action = "<C-\\><C-n><cmd>lua require('craftzdog.utils.editor').switch_terminal()<CR>";
+            options.desc = "Switch terminal/editor";
           }
           # regular keymaps
           {
@@ -1121,7 +1135,7 @@
               desc = "VimTeX Preview";
             };
           }
-          # craftzdog keymaps (colliding ones skipped: <tab>/<s-tab> harpoon, "-" oil, <leader>o, <leader>d, <leader>f)
+          # craftzdog keymaps (colliding ones skipped: <tab>/<s-tab>, "-" oil, <leader>o, <leader>d, <leader>f)
           {
             mode = "n";
             key = "x";
