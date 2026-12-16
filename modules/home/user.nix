@@ -37,6 +37,7 @@
       qalculate-gtk
       vscodium
       tuios
+      termius
     ];
 
     home.sessionVariables = {

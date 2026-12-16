@@ -16,7 +16,7 @@
       wallpaperengine
       lamp
       vm
-      winbox
+      # winbox # disabled
     ]) ++ [
       inputs.umbriel.nixosModules.default
       inputs.mangowm.nixosModules.mango

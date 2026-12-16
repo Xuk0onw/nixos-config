@@ -1,12 +1,34 @@
 { ... }:
 
 {
-  flake.modules.homeManager.fastfetch = { ... }:
+  flake.modules.homeManager.fastfetch = { pkgs, ... }:
 
 
   {
   programs.fastfetch = {
   enable = true;
+  package = pkgs.writeShellScriptBin "fastfetch" ''
+    scheme="$HOME/.cache/skwd-wall-v2/scheme.json"
+    if [ -r "$scheme" ] && ${pkgs.jq}/bin/jq -e '.base16 and (.is_dark_mode != false)' "$scheme" >/dev/null 2>&1; then
+      keys="$(${pkgs.jq}/bin/jq -r '.base16.base0D' "$scheme")"
+      title="$(${pkgs.jq}/bin/jq -r '.base16.base0E' "$scheme")"
+      separator="$(${pkgs.jq}/bin/jq -r '.base16.base03' "$scheme")"
+      output="$(${pkgs.jq}/bin/jq -r '.base16.base05' "$scheme")"
+      exec ${pkgs.fastfetch}/bin/fastfetch \
+        --color-keys "$keys" \
+        --color-title "$title" \
+        --color-separator "$separator" \
+        --color-output "$output" \
+        --logo-color-1 "$title" \
+        --logo-color-2 "$keys" \
+        --logo-color-3 "$title" \
+        --logo-color-4 "$keys" \
+        --logo-color-5 "$title" \
+        --logo-color-6 "$keys" \
+        "$@"
+    fi
+    exec ${pkgs.fastfetch}/bin/fastfetch "$@"
+  '';
 
   settings = {
     logo = {
@@ -25,11 +47,11 @@
     modules = [
       {
         type = "title";
-        format = "{#1}╭───────────── {#}{user-name-colored}";
+        format = "{#title}╭───────────── {#}{user-name-colored}";
       }
       {
         type = "custom";
-        format = "{#1}│ {#}System Information";
+        format = "{#title}│ {#}System Information";
       }
       {
         type = "os";
@@ -59,11 +81,11 @@
       }
       {
         type = "custom";
-        format = "{#1}│";
+        format = "{#title}│{#}";
       }
       {
         type = "custom";
-        format = "{#1}│ {#}Desktop Environment";
+        format = "{#title}│ {#}Desktop Environment";
       }
       {
         type = "de";
@@ -91,11 +113,11 @@
       }
       {
         type = "custom";
-        format = "{#1}│";
+        format = "{#title}│{#}";
       }
       {
         type = "custom";
-        format = "{#1}│ {#}Hardware Information";
+        format = "{#title}│ {#}Hardware Information";
       }
       {
         type = "cpu";
@@ -116,16 +138,16 @@
       }
       {
         type = "custom";
-        format = "{#1}│";
+        format = "{#title}│{#}";
       }
       {
         type = "colors";
-        key = "{#separator}│";
+        key = "{#separator}│{#}";
         symbol = "circle";
       }
       {
         type = "custom";
-        format = "{#1}╰───────────────────────────────╯";
+        format = "{#title}╰───────────────────────────────╯{#}";
       }
     ];
   };
