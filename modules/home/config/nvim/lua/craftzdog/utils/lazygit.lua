@@ -9,8 +9,13 @@ local origin_win = nil
 --- Opens lazygit, remembering the currently focused window as the target for
 --- files opened from within it.
 function M.open()
+	local root = Snacks.git.get_root() or Snacks.git.get_root(vim.fn.getcwd())
+	if not root then
+		vim.notify("No Git repository for this file or working directory", vim.log.levels.WARN)
+		return
+	end
 	origin_win = vim.api.nvim_get_current_win()
-	Snacks.lazygit()
+	Snacks.lazygit({ cwd = root })
 end
 
 --- Focuses the window lazygit was launched from so the following

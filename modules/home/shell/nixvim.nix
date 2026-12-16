@@ -1638,6 +1638,18 @@
           }
           {
             mode = "n";
+            key = "<M-f>";
+            action.__raw = "function() Snacks.zen.zoom() end";
+            options.desc = "Toggle fullscreen pane";
+          }
+          {
+            mode = "t";
+            key = "<M-f>";
+            action = "<C-\\><C-n><cmd>lua Snacks.zen.zoom()<CR><cmd>startinsert<CR>";
+            options.desc = "Toggle fullscreen pane";
+          }
+          {
+            mode = "n";
             key = "<leader>hs";
             action.__raw = "function() require('kulala').run() end";
             options.desc = "HTTP Send Request";
