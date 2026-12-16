@@ -198,6 +198,15 @@
 
         plugins.neo-tree = {
           enable = true;
+          # Neo-tree 3.42 can close a popup before the tree's source is initialized.
+          package = pkgs.vimPlugins.neo-tree-nvim.overrideAttrs (old: {
+            postPatch = (old.postPatch or "") + ''
+              substituteInPlace plugin/neo-tree.lua \
+                --replace-fail 'local source = vim.b[remaining_buf].neo_tree_source' \
+                'local source = vim.b[remaining_buf].neo_tree_source
+                  if not source then return end'
+            '';
+          });
           settings = {
             close_if_last_window = false;
             enable_git_status = true;
@@ -1487,6 +1496,12 @@
           }
           {
             mode = "n";
+            key = "<M-g>";
+            action.__raw = "function() require('craftzdog.utils.lazygit').open() end";
+            options.desc = "Lazygit";
+          }
+          {
+            mode = "n";
             key = ";h";
             action.__raw = "function() require('snacks').picker.git_diff() end";
             options.desc = "Git Diff (Hunks)";
@@ -1629,6 +1644,18 @@
             key = "<leader>tt";
             action.__raw = "function() Snacks.terminal() end";
             options.desc = "Terminal";
+          }
+          {
+            mode = "n";
+            key = "<M-t>";
+            action.__raw = "function() Snacks.terminal() end";
+            options.desc = "Toggle terminal";
+          }
+          {
+            mode = "t";
+            key = "<M-t>";
+            action = "<C-\\><C-n><cmd>lua Snacks.terminal()<CR>";
+            options.desc = "Toggle terminal";
           }
           {
             mode = "n";

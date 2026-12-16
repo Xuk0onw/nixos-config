@@ -29,9 +29,12 @@
             end,
           },
         }
-        vim.keymap.set("n", "<leader>Ot", function()
-          require("snacks.terminal").toggle(opencode_cmd, opencode_terminal_opts)
-        end, { desc = "Toggle OpenCode" })
+        for _, key in ipairs({ "<leader>Ot", "<M-o>" }) do
+          vim.keymap.set("n", key, function()
+            require("snacks.terminal").toggle(opencode_cmd, opencode_terminal_opts)
+          end, { desc = "Toggle OpenCode" })
+        end
+        vim.keymap.set("t", "<M-o>", "<C-\\><C-n><M-o>", { remap = true, desc = "Toggle OpenCode" })
         vim.keymap.set({ "n", "x" }, "<leader>Oa", function()
           require("opencode").ask("@this: ")
         end, { desc = "Ask OpenCode about code" })
