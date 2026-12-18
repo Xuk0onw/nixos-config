@@ -6,6 +6,7 @@
       niri-desktop
       wlogout-desktop
       umbriel-desktop
+      edgepad
       kitty
       rofi
       opencode

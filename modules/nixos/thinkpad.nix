@@ -5,6 +5,7 @@
     imports = (with config.flake.modules.nixos; [
       common
       hardware-thinkpad
+      edgepad
     ]) ++ [
       inputs.nixvim.nixosModules.nixvim
     ];

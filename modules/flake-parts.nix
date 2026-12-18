@@ -10,8 +10,10 @@
   ];
 
   perSystem =
-    { pkgs, ... }:
+    { pkgs, system, ... }:
     {
+      _module.args.pkgs = inputs.nixpkgs.legacyPackages.${system};
+
       treefmt = {
         projectRootFile = "flake.nix";
         programs.nixfmt.enable = true;
@@ -23,7 +25,7 @@
       devshells.default = {
         packages = [
           pkgs.php
-          pkgs.composer
+          pkgs.php.packages.composer
           pkgs.nodejs
           pkgs.laravel
         ];

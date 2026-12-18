@@ -3,6 +3,7 @@
     "awesome-design-md": "github:VoltAgent/awesome-design-md",
     "devshell": "github:numtide/devshell",
     "dms": "github:duxlabs-dev/dux-shell/stable",
+    "edgepad": "github:assembledev/edgepad",
     "egm": "github:google/elephant-goldfish-model",
     "emil-skills": "github:emilkowalski/skills?rev=8660acef2380863cd8a6f40febd208e4f396d0d2",
     "flake-parts": "github:hercules-ci/flake-parts",
@@ -59,6 +60,15 @@
     "rev": "83d492c64041e891cecec09d661da70e71d00f93",
     "narHash": "sha256-vHWpgtvhaxzwcLhjJ9/ZbW0zItfP4W5VfXVxheklPmw=",
     "lastModified": 1797534298,
+    "public": true
+  },
+  "edgepad": {
+    "type": "github",
+    "owner": "assembledev",
+    "repo": "edgepad",
+    "rev": "e089875675d6e14301f42de142bcb22d734112ff",
+    "narHash": "sha256-0F3s+NEgYjFaAnVKH/4DllWBVyQ0bsgTRG/N79/P9J0=",
+    "lastModified": 1797444329,
     "public": true
   },
   "egm": {

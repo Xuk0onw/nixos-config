@@ -6,6 +6,7 @@
       niri-thinkpad
       wlogout-thinkpad
       umbriel-thinkpad
+      edgepad
       foot
       fuzzel
     ];
