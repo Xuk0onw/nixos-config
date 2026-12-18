@@ -196,36 +196,6 @@
           };
         };
 
-        plugins.neo-tree = {
-          enable = true;
-          # Neo-tree 3.42 can close a popup before the tree's source is initialized.
-          package = pkgs.vimPlugins.neo-tree-nvim.overrideAttrs (old: {
-            postPatch = (old.postPatch or "") + ''
-              substituteInPlace plugin/neo-tree.lua \
-                --replace-fail 'local source = vim.b[remaining_buf].neo_tree_source' \
-                'local source = vim.b[remaining_buf].neo_tree_source
-                  if not source then return end'
-            '';
-          });
-          settings = {
-            close_if_last_window = false;
-            enable_git_status = true;
-            enable_diagnostics = true;
-            window = {
-              width = 30;
-              position = "left";
-            };
-            filesystem = {
-              follow_current_file.enabled = true;
-              filtered_items = {
-                visible = true;
-                hide_dotfiles = false;
-                hide_gitignored = false;
-              };
-            };
-          };
-        };
-
         plugins.bufferline = {
           enable = true;
           settings.options = {
@@ -238,7 +208,7 @@
             color_icons = true;
             offsets = [
               {
-                filetype = "neo-tree";
+                filetype = "snacks_layout_box";
                 text = "EXPLORER";
                 highlight = "Directory";
                 separator = true;
@@ -316,9 +286,47 @@
               center = [
                 {
                   icon = " ";
-                  desc = "Find File              ";
+                  desc = "Find file            ";
                   action = "Yazi cwd";
                   key = "f";
+                }
+                {
+                  icon = " ";
+                  desc = "Recent files         ";
+                  action = "lua Snacks.picker.recent()";
+                  key = "r";
+                }
+                {
+                  icon = " ";
+                  desc = "Find text            ";
+                  action = "lua Snacks.picker.grep()";
+                  key = "g";
+                }
+                {
+                  icon = " ";
+                  desc = "Open explorer        ";
+                  action = "lua require('craftzdog.utils.editor').toggle_explorer()";
+                  key = "e";
+                }
+                {
+                  icon = " ";
+                  desc = "OpenCode             ";
+                  action.__raw = ''
+                    function()
+                      if vim.fn.executable("opencode2") == 1 then
+                        require("snacks.terminal").toggle("opencode2", { win = { position = "right", enter = false } })
+                      else
+                        vim.notify("OpenCode is not installed on this host", vim.log.levels.WARN)
+                      end
+                    end
+                  '';
+                  key = "o";
+                }
+                {
+                  icon = " ";
+                  desc = "Edit NixOS config    ";
+                  action = "edit /etc/nixos/flake.nix";
+                  key = "c";
                 }
                 {
                   icon = " ";
@@ -525,10 +533,19 @@
           settings = {
             indent.enabled = true;
             scroll.enabled = false;
+            explorer = {
+              enabled = true;
+              replace_netrw = false;
+            };
             picker = {
               enabled = true;
               sources.files.hidden = true;
               sources.grep.hidden = true;
+              sources.explorer = {
+                hidden = true;
+                ignored = true;
+                layout.layout.width = 30;
+              };
             };
             notifier.enabled = true;
             statuscolumn.enabled = true;
@@ -904,6 +921,9 @@
               for _, group in ipairs({
                 "NormalNC", "LineNr", "LineNrAbove", "LineNrBelow", "CursorLineNr", "FoldColumn", "Folded",
                 "CursorLine", "CursorLineSign", "CursorLineFold",
+                "GitSignsAdd", "GitSignsChange", "GitSignsDelete", "GitSignsUntracked",
+                "MiniDiffSignAdd", "MiniDiffSignChange", "MiniDiffSignDelete",
+                "WhichKeyFloat", "WhichKeySeparator",
                 "StatusLine", "StatusLineNC", "TabLine", "TabLineFill", "TabLineSel",
                 "InclineNormal", "InclineNormalNC",
                 "BufferLineFill", "BufferLineBackground", "BufferLineBuffer",
@@ -913,6 +933,13 @@
                 local highlight = vim.api.nvim_get_hl(0, { name = group, link = false })
                 highlight.bg, highlight.ctermbg = nil, nil
                 hl(0, group, highlight)
+              end
+              -- Keep lazy picker defaults from restoring opaque cursor-line backgrounds.
+              for _, group in ipairs({
+                "SnacksPickerCursorLine", "SnacksPickerListCursorLine",
+                "SnacksPickerInputCursorLine", "SnacksPickerPreviewCursorLine", "SnacksPickerBoxCursorLine",
+              }) do
+                hl(0, group, { link = "CursorLine" })
               end
               -- lualine theme from the palette, keeping the configured sections
               local cfg = require("lualine").get_config()
@@ -1618,7 +1645,7 @@
           {
             mode = "n";
             key = "<leader>e";
-            action = "<cmd>Neotree toggle<CR>";
+            action.__raw = "function() require('craftzdog.utils.editor').toggle_explorer() end";
             options.desc = "Explorer";
           }
           {
@@ -1642,19 +1669,19 @@
           {
             mode = "n";
             key = "<leader>tt";
-            action.__raw = "function() Snacks.terminal() end";
+            action.__raw = "function() require('craftzdog.utils.editor').toggle_terminal() end";
             options.desc = "Terminal";
           }
           {
             mode = "n";
             key = "<M-t>";
-            action.__raw = "function() Snacks.terminal() end";
+            action.__raw = "function() require('craftzdog.utils.editor').toggle_terminal() end";
             options.desc = "Toggle terminal";
           }
           {
             mode = "t";
             key = "<M-t>";
-            action = "<C-\\><C-n><cmd>lua Snacks.terminal()<CR>";
+            action = "<C-\\><C-n><cmd>lua require('craftzdog.utils.editor').toggle_terminal()<CR>";
             options.desc = "Toggle terminal";
           }
           {

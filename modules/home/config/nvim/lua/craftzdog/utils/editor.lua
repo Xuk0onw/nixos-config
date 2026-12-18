@@ -169,6 +169,49 @@ function M.toggle_formatter()
 	end
 end
 
+function M.project_dir()
+	local terminal = vim.b.snacks_terminal
+	if terminal and terminal.cwd then
+		return terminal.cwd
+	end
+	local explorer = Snacks.picker.get({ source = "explorer" })[1]
+	if explorer and explorer:is_focused() then
+		return explorer:cwd()
+	end
+	local buf = vim.api.nvim_get_current_buf()
+	if vim.bo[buf].buftype ~= "" then
+		for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+			local candidate = vim.api.nvim_win_get_buf(win)
+			if vim.bo[candidate].buftype == "" and vim.api.nvim_buf_get_name(candidate) ~= "" then
+				buf = candidate
+				break
+			end
+		end
+	end
+	local file = vim.api.nvim_buf_get_name(buf)
+	if vim.bo[buf].buftype ~= "" or file == "" then
+		return vim.fn.getcwd()
+	end
+	local dir = vim.fn.isdirectory(file) == 1 and file or vim.fs.dirname(file)
+	return Snacks.git.get_root(dir) or dir
+end
+
+function M.toggle_terminal()
+	Snacks.terminal(nil, { cwd = M.project_dir() })
+end
+
+function M.toggle_explorer()
+	local cwd = M.project_dir()
+	local explorer = Snacks.picker.get({ source = "explorer" })[1]
+	if explorer and explorer:cwd() ~= cwd then
+		explorer:set_cwd(cwd)
+		explorer:find()
+		explorer:focus()
+		return
+	end
+	Snacks.explorer({ cwd = cwd })
+end
+
 function M.setup_focus_scroll()
 	for _, direction in ipairs({ "Up", "Down", "Left", "Right" }) do
 		local key = "<ScrollWheel" .. direction .. ">"

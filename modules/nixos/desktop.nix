@@ -14,7 +14,7 @@
       obs
       ollama
       wallpaperengine
-      lamp
+      # lamp # disabled
       vm
       # winbox # disabled
     ]) ++ [
