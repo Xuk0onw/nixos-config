@@ -5,7 +5,7 @@
     "dms": "github:duxlabs-dev/dux-shell/stable",
     "edgepad": "github:assembledev/edgepad",
     "egm": "github:google/elephant-goldfish-model",
-    "emil-skills": "github:emilkowalski/skills?rev=8660acef2380863cd8a6f40febd208e4f396d0d2",
+    "emil-skills": "github:emilkowalski/skills",
     "flake-parts": "github:hercules-ci/flake-parts",
     "helium": "github:schembriaiden/helium-browser-nix-flake",
     "home-manager": "github:nix-community/home-manager",
@@ -17,7 +17,7 @@
     "llm-agents": "github:numtide/llm-agents.nix",
     "mac-style-plymouth": "github:SergioRibera/s4rchiso-plymouth-theme",
     "mangowm": "github:mangowm/mango",
-    "mattpocock-skills": "git+https://github.com/mattpocock/skills.git?rev=abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "mattpocock-skills": "git+https://github.com/mattpocock/skills",
     "nix-auth": "github:numtide/nix-auth",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
@@ -90,12 +90,12 @@
     "type": "github",
     "owner": "emilkowalski",
     "repo": "skills",
-    "rev": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-    "narHash": "sha256-FifY5w/2MoqJJgZE2iy6BjAVxdR+dP8K5iIPfJofjl0=",
-    "lastModified": 1797165603,
+    "rev": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "narHash": "sha256-STIhhfZKmn0X4rbX7gdbmL3+RnMH6yo54pQ7qQFZutE=",
+    "lastModified": 1797520543,
     "archive": {
-      "hash": "sha256-35QwInInSMKlRSSJ/8jAIgQ/kfUUrwcBmZB6zTnz/ZA=",
-      "outHash": "sha256-EeTSpFDF2vJW261kSvnRlbn+QHjFB9uQyZKJvBeT5Hk="
+      "hash": "sha256-nm+OQM9rvpm5lRGddeY7rN8sK5PFE9hho35lYqrSNtg=",
+      "outHash": "sha256-cG1NiLLwcjswxJWhgb3otf4K7m0FO+1m+mcKAsr7cWo="
     },
     "public": true
   },
@@ -206,11 +206,11 @@
   },
   "mattpocock-skills": {
     "type": "git",
-    "url": "https://github.com/mattpocock/skills.git",
+    "url": "https://github.com/mattpocock/skills",
     "ref": "HEAD",
-    "rev": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-    "narHash": "sha256-fc5+qmchp1IQ/rQP1olWKC1eC4VdYhaB7YYzC3+JBe0=",
-    "lastModified": 1795095298
+    "rev": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "narHash": "sha256-4hKYMz0//J5qbnQK8kNRJ5Vf/4oVByDMbnRZwazRuGM=",
+    "lastModified": 1797670499
   },
   "nix-auth": {
     "type": "github",
@@ -252,9 +252,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "ae3b4aec4ab5cc00ddeae131640d9df5536992b6",
-    "narHash": "sha256-fHXQR191xQenRtDDKTzoWS+Po12hHN1HNVFrbUHyFzg=",
-    "lastModified": 1797683627,
+    "rev": "b680c086b5cdfe72a1c1acacabb3b846ee7593d6",
+    "narHash": "sha256-CN5Fu9KamJ8iSttNg1gcIv+YqnR3JZ1TfEe+zhufRdM=",
+    "lastModified": 1797695961,
     "public": true
   },
   "playwright-cli-skills": {
