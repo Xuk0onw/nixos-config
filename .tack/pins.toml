@@ -160,3 +160,12 @@ url = "github:assembledev/edgepad"
 
 [inputs.edgepad.follows]
 nixpkgs = "nixpkgs"
+
+[inputs.nix-auth]
+url = "github:numtide/nix-auth"
+
+[inputs.nix-auth.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.iets]
+url = "github:numtide/iets"

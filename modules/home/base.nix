@@ -7,6 +7,7 @@
       fish
       tmux
       btop
+      nix-auth
       nixvim
       bash
       cava

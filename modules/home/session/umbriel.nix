@@ -16,7 +16,7 @@ let
     # iNiR's user-owned settings file; the 10-80 files and noctalia.toml stay runtime-managed
     xdg.configFile."umbriel/config.d/90-user-extra.toml".text =
       builtins.replaceStrings
-        [ "@TERMINAL@" "@SCALE@" "@QUICKSHELL_BIND@" "@ROFI_BIND@" ]
+        [ "@TERMINAL@" "1.0 #@SCALE@" "#@QUICKSHELL_BIND@" "#@ROFI_BIND@" ]
         [
           terminal
           (toString scale)

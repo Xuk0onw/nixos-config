@@ -2,9 +2,9 @@
 
 {
   flake.modules.homeManager.fastfetch = { pkgs, ... }:
-
-
-  {
+  let
+    rule = "───────────────────────────────";
+  in {
   programs.fastfetch = {
   enable = true;
   package = pkgs.writeShellScriptBin "fastfetch" ''
@@ -12,12 +12,10 @@
     if [ -r "$scheme" ] && ${pkgs.jq}/bin/jq -e '.base16 and (.is_dark_mode != false)' "$scheme" >/dev/null 2>&1; then
       keys="$(${pkgs.jq}/bin/jq -r '.base16.base0D' "$scheme")"
       title="$(${pkgs.jq}/bin/jq -r '.base16.base0E' "$scheme")"
-      separator="$(${pkgs.jq}/bin/jq -r '.base16.base03' "$scheme")"
       output="$(${pkgs.jq}/bin/jq -r '.base16.base05' "$scheme")"
       exec ${pkgs.fastfetch}/bin/fastfetch \
         --color-keys "$keys" \
         --color-title "$title" \
-        --color-separator "$separator" \
         --color-output "$output" \
         --logo-color-1 "$title" \
         --logo-color-2 "$keys" \
@@ -32,7 +30,7 @@
 
   settings = {
     logo = {
-        source = "";
+      source = "NixOS2";
       padding = {
         top = 2;
         left = 1;
@@ -47,7 +45,7 @@
     modules = [
       {
         type = "title";
-        format = "{#title}╭───────────── {#}{user-name-colored}";
+        format = "{#title}╭${rule} {#}{user-name-colored}";
       }
       {
         type = "custom";
@@ -55,11 +53,11 @@
       }
       {
         type = "os";
-        key = "{#separator}│  {#keys}󰍹 OS";
+        key = "{#title}│  {#keys}󰍹 OS";
       }
       {
         type = "command";
-        key = "{#separator}│  {#keys}󱦟 OS Age";
+        key = "{#title}│  {#keys}󱦟 OS Age";
         text = ''
           birth_install=$(stat -c %W /)
           current=$(date +%s)
@@ -68,15 +66,15 @@
       }
       {
         type = "kernel";
-        key = "{#separator}│  {#keys}󰒋 Kernel";
+        key = "{#title}│  {#keys}󰒋 Kernel";
       }
       {
         type = "uptime";
-        key = "{#separator}│  {#keys}󰅐 Uptime";
+        key = "{#title}│  {#keys}󰅐 Uptime";
       }
       {
         type = "packages";
-        key = "{#separator}│  {#keys}󰏖 Packages";
+        key = "{#title}│  {#keys}󰏖 Packages";
         format = "{all}";
       }
       {
@@ -89,27 +87,27 @@
       }
       {
         type = "de";
-        key = "{#separator}│  {#keys}󰧨 DE";
+        key = "{#title}│  {#keys}󰧨 DE";
       }
       {
         type = "wm";
-        key = "{#separator}│  {#keys}󱂬 WM";
+        key = "{#title}│  {#keys}󱂬 WM";
       }
       {
         type = "wmtheme";
-        key = "{#separator}│  {#keys}󰉼 Theme";
+        key = "{#title}│  {#keys}󰉼 Theme";
       }
       {
         type = "display";
-        key = "{#separator}│  {#keys}󰹑 Resolution";
+        key = "{#title}│  {#keys}󰹑 Resolution";
       }
       {
         type = "shell";
-        key = "{#separator}│  {#keys}󰞷 Shell";
+        key = "{#title}│  {#keys}󰞷 Shell";
       }
       {
         type = "terminalfont";
-        key = "{#separator}│  {#keys}󰛖 Font";
+        key = "{#title}│  {#keys}󰛖 Font";
       }
       {
         type = "custom";
@@ -121,19 +119,19 @@
       }
       {
         type = "cpu";
-        key = "{#separator}│  {#keys}󰻠 CPU";
+        key = "{#title}│  {#keys}󰻠 CPU";
       }
       {
         type = "gpu";
-        key = "{#separator}│  {#keys}󰢮 GPU";
+        key = "{#title}│  {#keys}󰢮 GPU";
       }
       {
         type = "memory";
-        key = "{#separator}│  {#keys}󰍛 Memory";
+        key = "{#title}│  {#keys}󰍛 Memory";
       }
       {
         type = "disk";
-        key = "{#separator}│  {#keys}󰋊 Disk (/)";
+        key = "{#title}│  {#keys}󰋊 Disk (/)";
         folders = "/";
       }
       {
@@ -142,12 +140,12 @@
       }
       {
         type = "colors";
-        key = "{#separator}│{#}";
+        key = "{#title}│{#}";
         symbol = "circle";
       }
       {
         type = "custom";
-        format = "{#title}╰───────────────────────────────╯{#}";
+        format = "{#title}╰${rule}╯{#}";
       }
     ];
   };

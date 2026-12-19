@@ -7,15 +7,15 @@
 # `inir compositor sync` writes that file with case/modifier spellings that collide and invalidate the config.
 [keybinds]
 "Mod+T" = "spawn @TERMINAL@"
-@QUICKSHELL_BIND@
+#@QUICKSHELL_BIND@
 "Mod+E" = "spawn @TERMINAL@ -e yazi"
 "Super+Alt+L" = "spawn qylock-lock"
-"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+", allow_when_locked = true }
-"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-", allow_when_locked = true }
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-", allow_when_locked = true }
 "XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true }
 "XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true }
-"XF86MonBrightnessUp" = { action = "spawn brightnessctl --class=backlight set +10%", allow_when_locked = true }
-"XF86MonBrightnessDown" = { action = "spawn brightnessctl --class=backlight set 10%-", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn brightnessctl --class=backlight set +5%", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn brightnessctl --class=backlight set 5%-", allow_when_locked = true }
 "Mod+Shift+A" = { action = "overview-toggle", repeat = false }
 "Mod+Ctrl+Left" = "column-move-left"
 "Mod+Ctrl+Down" = "window-move-down"
@@ -66,7 +66,7 @@
 "Mod+S" = "spawn steam"
 "Super+Z" = "spawn zed"
 "Mod+A" = "spawn skwd-wall-v2"
-@ROFI_BIND@
+#@ROFI_BIND@
 "Ctrl+Shift+Escape" = "spawn @TERMINAL@ -e btop"
 "Mod+Shift+S" = "spawn inir region screenshot"
 "Ctrl+Alt+Delete" = "session-quit"
@@ -79,4 +79,4 @@
 "Mod+Shift+I" = "workspace-move-up"
 
 [output.eDP-1]
-scale = @SCALE@
+scale = 1.0 #@SCALE@

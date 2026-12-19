@@ -1,8 +1,9 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.nixos.programs = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
+      inputs.iets.packages.${pkgs.stdenv.hostPlatform.system}.default
       wget
       kdePackages.kdeconnect-kde
       speedtest-cli
