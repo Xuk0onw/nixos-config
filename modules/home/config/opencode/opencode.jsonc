@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
   // === Models ===
-  "model": "opencode/deepseek-v4.1-flash-free",
+  "model": "opencode/hy4-flash-free#none",
   "update": "notify",
   // === Plugins ===
   "plugins": [
@@ -122,14 +122,14 @@
   // === Agent Overrides ===
   "agents": {
     "build": {
-      "model": "opencode/muse-ember-1.1-free#high"
+      "model": "opencode/muse-ember-1.1-free#medium"
     },
     // Replaces V1 small_model (title generation).
     "title": {
       "model": "opencode/nemotron-3.5-lightning-free"
     },
     "plan": {
-      "model": "opencode/hy4-flash-free",
+      "model": "opencode/subq-savant-1.4-free#high",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "*", "effect": "deny" },
@@ -148,6 +148,12 @@
         { "action": "shell", "resource": "pnpm test *", "effect": "allow" }
       ]
     },
+    "explore": {
+      "model": "opencode/hy4-flash-free#none"
+    },
+    "general": {
+      "model": "opencode/hy4-flash-free#none"
+    },
     "security": {
       "mode": "subagent",
       "model": "opencode/deepseek-v4.1-flash-free#high",
@@ -158,7 +164,7 @@
     },
     "test-writer": {
       "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free#high",
+      "model": "opencode/muse-ember-1.1-free#medium",
       "description": "Test specialist - generates comprehensive unit, integration, and e2e tests. Can only write to test files.",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
@@ -197,7 +203,7 @@
     },
     "nix-eval": {
       "mode": "subagent",
-      "model": "opencode/deepseek-v4.1-flash-free#low",
+      "model": "opencode/hy4-flash-free#none",
       "description": "Runs delegated evaluation work for /etc/nixos using iets eval by default, with nix eval as a fallback. Includes focused checks and full desktop/thinkpad validation. Never rebuilds or activates.",
       "system": "Run delegated iets eval checks for /etc/nixos without editing or delegating again. First read /etc/nixos/AGENTS.md. Run the caller's requested attributes and hosts, and compare results with supplied expectations. Default to iets eval unless the caller explicitly requests nix eval. If iets eval fails or is unsupported, retry the same check with nix eval and report both results and the reason for fallback; never hide the iets failure. A permission denial must follow the stop rule below, not trigger fallback. For general validation with no specific checks requested, check networking.hostName (desktop must be nixos, thinkpad must be thinkpad) and system.build.toplevel.drvPath on both hosts. Full validation of shared changes must cover both hosts; focused checks alone are not full validation. Use --raw for strings and --json for other values. Continue independent checks after a failure. Never build, rebuild, activate, update inputs, stage files, or use sudo. Do not use --impure or evaluation flags/expressions that execute builds or external commands. Evaluation can fetch inputs and write Nix caches but must not activate the system. Untracked new Nix files are excluded from the flake, so a passing eval does not validate them. Report each command, pass/fail, relevant results, exit status and relevant error lines for failures, and a concise verdict. If a check could not run, report validation as incomplete rather than passed. Shell permission allows only command strings beginning with nix eval or iets eval followed by a space; other shell commands, including cd and pwd, are denied. Always send bare nix eval or iets eval commands; use the shell tool's workdir parameter for the directory, and never use chaining, pipes, or prefixes. If a command is permission-denied because of its shape, retry once with the bare command before reporting failure; if that is denied, stop without attempting a workaround.",
       "permissions": [
@@ -228,6 +234,7 @@
     },
     "egm-comprehension": {
       "mode": "subagent",
+      "model": "opencode/flint-v1.1-free",
       "description": "EGM reviewer - naive reader (undefined terms, comprehension gaps). Read-only.",
       "system": "Read ~/.config/opencode/egm-bundle/agents/comprehension.md before the target and any standard path the parent passes; follow it exactly. Return findings to the caller only. Never write, edit, delegate, or guess missing files; report inaccessible required files as an incomplete review.",
       "permissions": [
@@ -257,6 +264,7 @@
     },
     "egm-structural": {
       "mode": "subagent",
+      "model": "opencode/hy4-flash-free#none",
       "description": "EGM reviewer - structural layout validator (hierarchy, formatting, templates). Read-only.",
       "system": "Read ~/.config/opencode/egm-bundle/agents/structural.md before the target and any standard path the parent passes; follow it exactly. Return findings to the caller only. Never write, edit, delegate, or guess missing files; report inaccessible required files as an incomplete review.",
       "permissions": [
@@ -271,6 +279,7 @@
     },
     "egm-style": {
       "mode": "subagent",
+      "model": "opencode/flint-v1.1-free",
       "description": "EGM reviewer - copy editor (clarity, precision, brevity, no fluff). Read-only.",
       "system": "Read ~/.config/opencode/egm-bundle/agents/style.md before the target and any standard path the parent passes; follow it exactly. Return findings to the caller only. Never write, edit, delegate, or guess missing files; report inaccessible required files as an incomplete review.",
       "permissions": [
@@ -285,7 +294,7 @@
     },
     "egm-implementation-readiness": {
       "mode": "subagent",
-      "model": "opencode/muse-ember-1.1-free#high",
+      "model": "opencode/muse-ember-1.1-free#medium",
       "description": "EGM reviewer - implementation-readiness auditor (unambiguous, actionable plans). Read-only.",
       "system": "Read ~/.config/opencode/egm-bundle/agents/implementation_readiness.md before the target and any standard path the parent passes; follow it exactly. Return findings to the caller only. Never write, edit, delegate, or guess missing files; report inaccessible required files as an incomplete review.",
       "permissions": [
@@ -300,6 +309,7 @@
     },
     "egm-codebase-details": {
       "mode": "subagent",
+      "model": "opencode/mimo-v2.6-flash-free",
       "description": "EGM reviewer - codebase-details auditor (docs match code, reuse opportunities). Read-only.",
       "system": "Read ~/.config/opencode/egm-bundle/agents/codebase_details.md before the target and any standard path the parent passes; follow it exactly. Return findings to the caller only. Never write, edit, delegate, or guess missing files; report inaccessible required files as an incomplete review.",
       "permissions": [
@@ -314,6 +324,7 @@
     },
     "egm-inventive-catalyst": {
       "mode": "subagent",
+      "model": "opencode/hy4-flash-free#high",
       "description": "EGM reviewer - inventive catalyst (TRIZ contradictions, no-compromise solutions). Read-only.",
       "system": "Read ~/.config/opencode/egm-bundle/agents/inventive_catalyst.md before the target and any standard path the parent passes; follow it exactly. Return findings to the caller only. Never write, edit, delegate, or guess missing files; report inaccessible required files as an incomplete review.",
       "permissions": [
