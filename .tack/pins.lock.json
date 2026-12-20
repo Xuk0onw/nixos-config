@@ -7,6 +7,8 @@
     "egm": "github:google/elephant-goldfish-model",
     "emil-skills": "github:emilkowalski/skills",
     "flake-parts": "github:hercules-ci/flake-parts",
+    "flake-schemas": "github:DeterminateSystems/flake-schemas",
+    "git-hooks": "github:cachix/git-hooks.nix",
     "helium": "github:schembriaiden/helium-browser-nix-flake",
     "home-manager": "github:nix-community/home-manager",
     "iets": "github:numtide/iets",
@@ -20,6 +22,7 @@
     "mattpocock-skills": "git+https://github.com/mattpocock/skills",
     "nix-auth": "github:numtide/nix-auth",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
+    "nix-index-database": "github:nix-community/nix-index-database",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "nixvim": "github:nix-community/nixvim",
     "noctalia": "github:noctalia-dev/noctalia/cachix",
@@ -106,6 +109,24 @@
     "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
     "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
     "lastModified": 1796169493,
+    "public": true
+  },
+  "flake-schemas": {
+    "type": "github",
+    "owner": "DeterminateSystems",
+    "repo": "flake-schemas",
+    "rev": "6cc9bd98891b1fc6bb2b8cb3277df8bc72799ca6",
+    "narHash": "sha256-HiRPtA0spK+Dkgbhz/1zW9glXxNVB+L4Rj2VYmdawb8=",
+    "lastModified": 1780327564,
+    "public": true
+  },
+  "git-hooks": {
+    "type": "github",
+    "owner": "cachix",
+    "repo": "git-hooks.nix",
+    "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
+    "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
+    "lastModified": 1796777749,
     "public": true
   },
   "helium": {
@@ -228,6 +249,15 @@
     "rev": "cd6730c07eab26c13c4f62755ed25b9c66263085",
     "narHash": "sha256-nkK7C3q/sobXGHkqxXOHxdOxSFHlIlihbC1OWzNNaIs=",
     "lastModified": 1797629261,
+    "public": true
+  },
+  "nix-index-database": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-index-database",
+    "rev": "994c41041a6b4f1e58d01fe07f69a881553678e7",
+    "narHash": "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY=",
+    "lastModified": 1797180189,
     "public": true
   },
   "nixpkgs": {

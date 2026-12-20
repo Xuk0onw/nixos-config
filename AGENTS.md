@@ -15,13 +15,15 @@ Personal NixOS flake for `xjle`, with integrated Home Manager. Flake target
   These checks force each host's `system.build.toplevel.drvPath` evaluation.
 - Focused checks use `nixosConfigurations.<host>.config.<changed option>`;
   use `--json` for non-strings. A hostname-only check is not full validation.
+- Known gotchas are collected in `WORKAROUNDS.md`.
 - Activation (including Home Manager changes) is user-run:
   `sudo nixos-rebuild switch --flake /etc/nixos#desktop` (or `#thinkpad`).
   Agent `sudo` is denied; do not start a long rebuild. Fish alias `nrs` uses
   `.#<host>` and requires the repository working directory.
-- No CI or runtime test suite. `modules/flake-parts.nix` provides per-host eval
-  checks, `nix fmt` via treefmt (Nix, JSON, Markdown, TOML), and `nix develop`
-  for PHP/Composer/Node.js/Laravel.
+- CI runs `nix flake check` (`.github/workflows/check.yml`); there is no runtime
+  test suite. `modules/flake-parts.nix` provides per-host eval checks, treefmt
+  (`nix fmt`, also checked by flake check), pre-commit hooks installed by
+  `nix develop`, and a devshell for PHP/Composer/Node.js/Laravel.
   Preserve `perSystem._module.args.pkgs = inputs.nixpkgs.legacyPackages.${system}`:
   tack supplies inputs outside `self.inputs`; losing this wiring breaks both.
 
