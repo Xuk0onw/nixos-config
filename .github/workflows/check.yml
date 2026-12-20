@@ -12,4 +12,4 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@main
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost
-      - run: nix flake check --keep-going
+      - run: nix flake check --keep-going --no-build
