@@ -14,6 +14,33 @@
       dontUnpack = true;
       installPhase = "install -Dm755 $src $out/bin/impeccable";
     };
+
+    opencode2 = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2;
+
+    # shortcut: ~/.config/opencode is read-only inside, so OpenCode's own credentials stay readable there; restrict to per-file mounts when OpenCode supports it.
+    opencodeSandbox = pkgs.writeShellScriptBin "opencode-sandbox" ''
+      args=(
+        --ro-bind /nix/store /nix/store
+        --ro-bind /etc /etc
+        --ro-bind /run/systemd/resolve /run/systemd/resolve
+        --ro-bind /usr /usr
+        --symlink usr/bin /bin
+        --dev /dev
+        --proc /proc
+        --tmpfs /tmp
+        --tmpfs /dev/shm
+        --tmpfs "$HOME"
+        --bind "$HOME/.local/share/opencode" "$HOME/.local/share/opencode"
+        --bind "$HOME/.cache" "$HOME/.cache"
+        --ro-bind "$HOME/.config/opencode" "$HOME/.config/opencode"
+        --bind "$PWD" "$PWD"
+        --chdir "$PWD"
+      )
+      if [ -e "$HOME/.gitconfig" ]; then
+        args+=(--ro-bind "$HOME/.gitconfig" "$HOME/.gitconfig")
+      fi
+      exec ${pkgs.bubblewrap}/bin/bwrap "''${args[@]}" ${opencode2}/bin/opencode2 --standalone "$@"
+    '';
   in
   {
     programs.nixvim = {
@@ -91,6 +118,11 @@
     home.packages = with pkgs; [
       uv
       nodejs
+      opencodeSandbox
+      (pkgs.callPackage ./_desktop-sandbox.nix {
+        inherit opencode2;
+        desktop = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2-desktop;
+      })
       # The shared playwright wrapper already provides `playwright cli`.
       (writeShellScriptBin "playwright-cli" ''
         export PLAYWRIGHT_MCP_BROWSER=chromium
