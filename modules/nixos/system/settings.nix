@@ -84,6 +84,16 @@
       sddm.enable = true;
     };
 
+    programs.nix-index-database.comma.enable = true;
+
+    services.journald.settings.Journal.SystemMaxUse = "2G";
+
+    # shortcut: vmVariant inherits hardware aspects, may not boot in a VM; trim when using build-vm for real tests
+    virtualisation.vmVariant.virtualisation = {
+      memorySize = 2048;
+      cores = 2;
+    };
+
     system.stateVersion = "26.11";
   };
 }

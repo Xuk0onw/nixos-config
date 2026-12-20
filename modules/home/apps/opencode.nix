@@ -49,6 +49,8 @@
 
     xdg.configFile."opencode/opencode.jsonc".source = ../config/opencode/opencode.jsonc;
     xdg.configFile."opencode/AGENTS.md".source = ../config/opencode/AGENTS.md;
+    xdg.configFile."opencode/skills/git-workflow".source =
+      ../config/opencode/skills/git-workflow;
     xdg.configFile."opencode/skills/impeccable".source =
       "${inputs.impeccable}/.opencode/skills/impeccable";
     xdg.configFile."opencode/commands/impeccable.md".source =

@@ -20,6 +20,7 @@
       home-manager
     ]) ++ [
       inputs.qylock.nixosModules.default
+      inputs.nix-index-database.nixosModules.default
     ];
   };
 }

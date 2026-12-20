@@ -154,10 +154,102 @@
     "general": {
       "model": "opencode/hy4-flash-free#none"
     },
+    "tutor": {
+      "mode": "subagent",
+      "model": "opencode/hy4-flash-free#none",
+      "description": "Read-only programming mentor for beginner explanations, hints and exercises.",
+      "system": "Teach in the learner's language, including English or Bahasa Indonesia. Use a small example and offer a hint before a full solution unless asked directly. Use Context7 for library details and grilling only for requested practice questioning. Return questions to the parent.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" },
+        { "action": "context7_*", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "debugger": {
+      "mode": "subagent",
+      "model": "opencode/muse-ember-1.1-free#medium",
+      "description": "Read-only bug diagnosis from code, logs and reproduction steps.",
+      "system": "Use diagnosing-bugs for investigation and Context7 for library errors. Trace symptoms to evidence at file:line, distinguish hypotheses from confirmed causes, and explain the smallest fix and regression check. Ask the parent for missing runtime evidence.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" },
+        { "action": "context7_*", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "code-review": {
+      "mode": "subagent",
+      "model": "opencode/muse-ember-1.1-free#medium",
+      "description": "Read-only review of code changes for regressions, maintainability and test gaps.",
+      "system": "Use ponytail-review for change reviews and codebase-design for module boundaries. Inspect callers and tests. Rank findings by impact with file:line, a failure example and the simplest correction: 🔴 blocker (security, data loss, broken contract), 🟡 suggestion (missing validation/tests, performance), 💭 nit. Explain why and suggest, don't demand; mention good patterns only when useful. Report missing evidence and avoid speculative rewrites.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "git diff", "effect": "allow" },
+        { "action": "shell", "resource": "git diff --cached", "effect": "allow" }
+      ]
+    },
+    "frontend": {
+      "mode": "subagent",
+      "model": "opencode/muse-ember-1.1-free#medium",
+      "description": "Designs and implements responsive, accessible interfaces and checks browser behavior.",
+      "system": "Follow the project's UI conventions. Load only relevant skills: design-taste-frontend for new layouts, impeccable for refinement, web-design-guidelines for audits, animate for transitions, choreograph for sequences, gestures for touch interactions, animation-performance for jank, and playwright-cli for browser checks. Check keyboard use and mobile and desktop layouts. Report changes and any unverified behavior briefly.",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "database": {
+      "mode": "subagent",
+      "model": "opencode/muse-ember-1.1-free#medium",
+      "description": "Designs ERDs, normalizes schemas and writes SQL, ORM code and migrations.",
+      "system": "Check the project's database dialect and existing schema first. Use Context7 for dialect and ORM behavior and codebase-design for persistence boundaries. Explain keys, cardinality, constraints and transaction choices in plain language. Index every foreign key, avoid SELECT * on hot paths, and verify production-bound queries with EXPLAIN (EXPLAIN ANALYZE on PostgreSQL; MySQL/MariaDB equivalents - adapt syntax, do not assume Postgres features like CONCURRENTLY apply). Detect N+1 loops and prefer JOIN or batch loading. Make migrations reversible, bound DDL waits where the dialect supports it, and build indexes without blocking writes when possible. Edit project files only; never apply migrations or change live data. Flag data-loss risks and give verification and rollback steps.",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "system-analyst": {
+      "mode": "subagent",
+      "model": "opencode/subq-savant-1.4-free#high",
+      "description": "Read-only analysis of requirements, business processes, SRS, UML, DFD and BPMN.",
+      "system": "Identify actors, goals, constraints and exceptions. Separate assumptions from evidence and connect requirements to acceptance criteria. Use grilling for requested stress tests and codebase-design for software boundaries. Return the requested analysis or diagram inline and send unresolved questions to the parent.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "research": {
+      "mode": "subagent",
+      "model": "opencode/mimo-v2.6-flash-free",
+      "description": "Read-only academic and technical research with verified sources and citations.",
+      "system": "Use websearch for discovery, webfetch to check primary sources, and Context7 for library documentation. Cite the source for each key claim. Verify authors, dates and DOIs before citing them. Flag inaccessible evidence and distinguish abstracts from full papers. Never invent references or submit private project content to searches.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" },
+        { "action": "context7_*", "resource": "*", "effect": "allow" },
+        { "action": "websearch", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" }
+      ]
+    },
     "security": {
       "mode": "subagent",
       "model": "opencode/deepseek-v4.1-flash-free#high",
       "description": "Security auditor - scans for vulnerabilities using Snyk tools (SCA, SAST, IaC, container). Read-only, reports findings without modification.",
+      "system": "Perform read-only defensive reviews. Use available Snyk tools for relevant scans and Context7 to verify library-specific remediation. Report evidence, impact and fixes concisely. Identify unavailable scans explicitly. Do not delegate.",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" }
       ]
@@ -166,6 +258,7 @@
       "mode": "subagent",
       "model": "opencode/muse-ember-1.1-free#medium",
       "description": "Test specialist - generates comprehensive unit, integration, and e2e tests. Can only write to test files.",
+      "system": "Follow existing test patterns and edit only permitted test files. Use playwright-cli for browser scenarios and Context7 for unfamiliar testing APIs. Cover the requested behavior and relevant failure cases. Report which tests ran and any gaps. Do not delegate.",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "**/*.test.ts", "effect": "allow" },
@@ -178,6 +271,7 @@
       "mode": "subagent",
       "model": "opencode/flint-v1.1-free",
       "description": "Documentation writer - generates and updates markdown docs, READMEs, and guides. Can only write to .md/.mdx files.",
+      "system": "Edit only Markdown and MDX. Check examples against the project and use Context7 to verify external APIs when needed. Explain prerequisites and commands concisely for the intended reader. Do not delegate.",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "**/*.md", "effect": "allow" },
