@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
 
 {
   systems = [ "x86_64-linux" ];
@@ -13,6 +13,10 @@
     { pkgs, system, ... }:
     {
       _module.args.pkgs = inputs.nixpkgs.legacyPackages.${system};
+
+      checks = builtins.mapAttrs (
+        name: host: pkgs.writeText "eval-${name}" host.config.system.build.toplevel.drvPath
+      ) config.flake.nixosConfigurations;
 
       treefmt = {
         projectRootFile = "flake.nix";

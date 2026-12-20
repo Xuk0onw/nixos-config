@@ -10,16 +10,18 @@ Personal NixOS flake for `xjle`, with integrated Home Manager. Flake target
   `nix eval` fallback. If unavailable or permission-denied, report incomplete
   validation; do not bypass it. `nix-eval` runs checks without delegating again.
 - Full module evaluation without building or activating:
-  `nix eval --raw /etc/nixos#nixosConfigurations.desktop.config.system.build.toplevel.drvPath`.
+  `nix eval --raw /etc/nixos#checks.x86_64-linux.desktop.drvPath`.
   Substitute `thinkpad` for the other host; check both for shared changes.
-- Focused checks replace `system.build.toplevel.drvPath` with the changed option;
+  These checks force each host's `system.build.toplevel.drvPath` evaluation.
+- Focused checks use `nixosConfigurations.<host>.config.<changed option>`;
   use `--json` for non-strings. A hostname-only check is not full validation.
 - Activation (including Home Manager changes) is user-run:
   `sudo nixos-rebuild switch --flake /etc/nixos#desktop` (or `#thinkpad`).
   Agent `sudo` is denied; do not start a long rebuild. Fish alias `nrs` uses
   `.#<host>` and requires the repository working directory.
-- No CI or test suite. `modules/flake-parts.nix` configures `nix fmt` via treefmt
-  (Nix, JSON, Markdown, TOML) and `nix develop` for PHP/Composer/Node.js/Laravel.
+- No CI or runtime test suite. `modules/flake-parts.nix` provides per-host eval
+  checks, `nix fmt` via treefmt (Nix, JSON, Markdown, TOML), and `nix develop`
+  for PHP/Composer/Node.js/Laravel.
   Preserve `perSystem._module.args.pkgs = inputs.nixpkgs.legacyPackages.${system}`:
   tack supplies inputs outside `self.inputs`; losing this wiring breaks both.
 
