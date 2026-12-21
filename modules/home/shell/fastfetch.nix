@@ -139,9 +139,26 @@
         format = "{#title}│{#}";
       }
       {
-        type = "colors";
+        type = "command";
         key = "{#title}│{#}";
-        symbol = "circle";
+        text = ''
+          if [ -n "$NO_COLOR" ]; then
+            printf '● ● ● ● ● ● ● ●'
+            exit
+          fi
+          ${pkgs.jq}/bin/jq -er '
+            def byte:
+              ascii_downcase | split("") |
+              map(. as $digit | "0123456789abcdef" | index($digit)) |
+              .[0] * 16 + .[1];
+            select(.is_dark_mode != false) | .base16 |
+            [.["base0" + ("0123456789ABCDEF" | split("")[])]] |
+            select(all(.[]; test("^#[0-9a-fA-F]{6}$"))) |
+            map("\u001b[38;2;\(.[1:3]|byte);\(.[3:5]|byte);\(.[5:7]|byte)m●") |
+            join(" ") + "\u001b[0m"
+          ' "$HOME/.cache/skwd-wall-v2/scheme.json" 2>/dev/null ||
+            printf '\033[30m● \033[31m● \033[32m● \033[33m● \033[34m● \033[35m● \033[36m● \033[37m●\033[0m'
+        '';
       }
       {
         type = "custom";

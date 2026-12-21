@@ -36,9 +36,18 @@
           ];
         };
       };
+      # skwd-walld regenerates the noctalia flavor from scheme.json on
+      # wallpaper change; this pointer is what makes yazi load it.
+      theme.flavor = {
+        dark = "noctalia";
+        light = "noctalia";
+      };
       initLua = ''
-        -- Recolor Yatline bars from the Noctalia/skwd-wall palette (same scheme.json as Neovim)
-        do
+        -- Recolor Yatline bars from the Noctalia/skwd-wall palette (same scheme.json as Neovim).
+        -- Re-applied on the core "theme" event (dark/light flip). Yazi does
+        -- not reload the flavor when skwd-walld rewrites it, so a wallpaper
+        -- change still needs a restart to recolor the panes.
+        local function apply_yatline()
           local f = io.open((os.getenv("HOME") or "") .. "/.cache/skwd-wall-v2/scheme.json", "r")
           local p = nil
           if f then
@@ -76,6 +85,8 @@
             cfg.failed.fg = p.base08
           end
         end
+        apply_yatline()
+        pcall(function() ps.sub("theme", apply_yatline) end)
       '';
       plugins = {
         git = {

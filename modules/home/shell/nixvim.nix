@@ -886,7 +886,7 @@
           })
 
           -- Follow the Noctalia/skwd-wall palette (same source as Yazi's flavor)
-          do
+          local function apply_skwd()
             local f = io.open(vim.fn.expand("~/.cache/skwd-wall-v2/scheme.json"), "r")
             local scheme = nil
             if f then
@@ -963,6 +963,22 @@
             else
               vim.cmd.colorscheme("tokyonight")
             end
+          end
+          apply_skwd()
+          -- Live-reload like btop's path watcher: skwd-wall rewrites
+          -- scheme.json atomically, so watch the directory and debounce.
+          do
+            local uv = vim.uv or vim.loop
+            local dir = vim.fn.expand("~/.cache/skwd-wall-v2")
+            local timer = uv.new_timer()
+            local handle = uv.new_fs_event()
+            handle:start(dir, {}, function(_, filename)
+              if filename and filename ~= "scheme.json" then return end
+              timer:stop()
+              timer:start(200, 0, function()
+                vim.schedule(function() pcall(apply_skwd) end)
+              end)
+            end)
           end
         '';
 
