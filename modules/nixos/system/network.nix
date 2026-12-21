@@ -12,14 +12,14 @@
             #!/bin/sh
 
             if [ "$2" = "up" ] && [ -n "$CONNECTION_UUID" ]; then
-              TYPE="$(nmcli -g connection.type connection show "$CONNECTION_UUID" 2>/dev/null)"
+              TYPE="$(${pkgs.networkmanager}/bin/nmcli -g connection.type connection show "$CONNECTION_UUID" 2>/dev/null)"
 
               if [ "$TYPE" = "802-11-wireless" ]; then
-                nmcli connection modify "$CONNECTION_UUID" \
+                ${pkgs.networkmanager}/bin/nmcli connection modify "$CONNECTION_UUID" \
                   ipv4.ignore-auto-dns yes \
                   ipv6.ignore-auto-dns yes
 
-                nmcli device reapply "$1" 2>/dev/null || true
+                ${pkgs.networkmanager}/bin/nmcli device reapply "$1" 2>/dev/null || true
               fi
             fi
           '';

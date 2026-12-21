@@ -12,7 +12,6 @@
     ];
 
     home.packages = with pkgs; [
-      wlogout
       cloudflare-warp
       vista-fonts
       qt6.qt5compat

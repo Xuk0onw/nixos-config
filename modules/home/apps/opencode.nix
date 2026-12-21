@@ -6,10 +6,10 @@
   let
     engine = pkgs.stdenv.mkDerivation {
       pname = "impeccable-engine";
-      version = "0.1.27";
+      version = "0.1.51";
       src = pkgs.fetchurl {
-        url = "https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.27/impeccable-linux-x64";
-        sha256 = "41d66e945bcdfc560005b61ad0b6b2312b124890039262f2e63322ef2709ccfd";
+        url = "https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.51/impeccable-linux-x64";
+        sha256 = "0354725e3ddf16801514decb27d0a21d41c2451b524608065f07689cfa57c3d8";
       };
       dontUnpack = true;
       installPhase = "install -Dm755 $src $out/bin/impeccable";
@@ -19,6 +19,11 @@
 
     # shortcut: ~/.config/opencode is read-only inside, so OpenCode's own credentials stay readable there; restrict to per-file mounts when OpenCode supports it.
     opencodeSandbox = pkgs.writeShellScriptBin "opencode-sandbox" ''
+      project=$(pwd -P)
+      case "$project/" in
+        "/"|"$HOME/"|"$HOME/.ssh/"*|"$HOME/.config/"*|"$HOME/.local/"*|"/etc/"*|"/tmp/"*)
+          echo "Refusing to sandbox from $project; launch from a project directory." >&2; exit 1 ;;
+      esac
       args=(
         --ro-bind /nix/store /nix/store
         --ro-bind /etc /etc
@@ -33,8 +38,8 @@
         --bind "$HOME/.local/share/opencode" "$HOME/.local/share/opencode"
         --bind "$HOME/.cache" "$HOME/.cache"
         --ro-bind "$HOME/.config/opencode" "$HOME/.config/opencode"
-        --bind "$PWD" "$PWD"
-        --chdir "$PWD"
+        --bind "$project" "$project"
+        --chdir "$project"
       )
       if [ -e "$HOME/.gitconfig" ]; then
         args+=(--ro-bind "$HOME/.gitconfig" "$HOME/.gitconfig")

@@ -4,7 +4,6 @@
   flake.modules.homeManager.desktop = { pkgs, ... }: {
     imports = with config.flake.modules.homeManager; [
       niri-desktop
-      wlogout-desktop
       umbriel-desktop
       edgepad
       kitty

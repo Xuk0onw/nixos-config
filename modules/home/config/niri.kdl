@@ -266,8 +266,7 @@ binds {
     Super+Shift+V { spawn "@TERMINAL@" "-e" "nvim"; }
 
     Mod+W { spawn "zen-beta"; }
-    Mod+Shift+W { spawn "helium"; }
-    Mod+S { spawn "steam"; }
+@DESKTOP_APP_BINDS@
     Super+Z { spawn "zed"; }
     Mod+Ctrl+W { toggle-column-tabbed-display; }
     Mod+A hotkey-overlay-title="Skwd-wall" { spawn "skwd-wall-v2"; }

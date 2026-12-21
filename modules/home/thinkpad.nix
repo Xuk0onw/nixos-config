@@ -4,7 +4,6 @@
   flake.modules.homeManager.thinkpad = { pkgs, ... }: {
     imports = with config.flake.modules.homeManager; [
       niri-thinkpad
-      wlogout-thinkpad
       umbriel-thinkpad
       edgepad
       foot

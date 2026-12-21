@@ -15,8 +15,9 @@
           enableOffloadCmd = true;
         };
 
-        amdgpuBusId = "PCI:65:0:0";
-        nvidiaBusId = "PCI:63:0:0";
+        # NixOS PRIME ids are decimal; sysfs slots 65:00.0/63:00.0 are hex.
+        amdgpuBusId = "PCI:101:0:0";
+        nvidiaBusId = "PCI:99:0:0";
       };
     };
     hardware.graphics = {
