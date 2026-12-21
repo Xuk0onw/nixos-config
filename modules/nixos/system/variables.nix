@@ -7,7 +7,7 @@
     environment.variables = {
       XCURSOR_THEME = "Bibata-Modern-Classic";
       XCURSOR_SIZE = "22";
-      GTK_THEME = "Tela-circle-dark";
+      # GTK_THEME comes from Home Manager (gtk-qt.nix); don't override it system-wide.
     };
 
     environment.systemPackages = with pkgs; [

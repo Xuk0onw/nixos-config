@@ -36,4 +36,4 @@ The flake uses `import-tree` to discover modules. To add a system feature, defin
 
 ## Update dependencies
 
-Inputs are managed by `tack`. Edit [`.tack/pins.toml`](.tack/pins.toml) to change an input source. Run `tack update` to refresh all pins, or `tack update <name>` to refresh an existing pin. Review the generated [`.tack/pins.lock.json`](.tack/pins.lock.json) diff before rebuilding, especially when adding a pin.
+Inputs are managed by `tack`. Edit [`.tack/pins.toml`](.tack/pins.toml) to change an input source. Run `tack update` to refresh all pins, or `tack update <name>` to refresh an existing pin. ⚠️ `tack update <name>` also rewrites **every other pin** to upstream HEAD and destroys uncommitted `pins.lock.json` edits — copy the lock first, restore it afterwards, and insert only the intended pin's entry. Prefer `tack add` for brand-new pins. Review the generated [`.tack/pins.lock.json`](.tack/pins.lock.json) diff before rebuilding, especially when adding a pin.

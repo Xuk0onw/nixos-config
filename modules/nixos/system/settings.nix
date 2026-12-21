@@ -40,10 +40,9 @@
     };
     systemd.services.NetworkManager-wait-online.enable = false;
 
-    programs.gnupg.agent = {
-      enable = true;
-      enableSSHSupport = true;
-    };
+    # SSH keys use Home Manager's ssh-agent (home-services.nix); GnuPG agent here
+    # is for GPG only — enableSSHSupport would compete for SSH_AUTH_SOCK.
+    programs.gnupg.agent.enable = true;
 
     time.timeZone = "Asia/Jakarta";
 

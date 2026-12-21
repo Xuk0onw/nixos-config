@@ -68,6 +68,15 @@
       socket = /run/mysqld8/mysqld.sock
       plugin-load-add = auth_socket.so
     '';
+    # Bootstrap SQL run by mysqld itself (--init-file) at every start: no
+    # postStart OS-user/auth_socket mismatch, and SQL errors fail startup.
+    environment.etc."mysql8/init.sql".text = ''
+      ALTER USER root@localhost IDENTIFIED WITH auth_socket;
+      CREATE USER IF NOT EXISTS 'xjle'@'localhost' IDENTIFIED WITH auth_socket;
+      ALTER USER 'xjle'@'localhost' IDENTIFIED WITH auth_socket;
+      GRANT ALL PRIVILEGES ON *.* TO 'xjle'@'localhost' WITH GRANT OPTION;
+      FLUSH PRIVILEGES;
+    '';
     systemd.services.mysql8 = {
       description = "MySQL 8 Server";
       wantedBy = [ "multi-user.target" ];
@@ -81,18 +90,8 @@
       '';
       script = ''
         exec ${pkgs.mysql84}/bin/mysqld --defaults-file=/etc/mysql8/my.cnf \
-          --user=mysql8 --datadir=/var/lib/mysql8 --basedir=${pkgs.mysql84}
-      '';
-      postStart = ''
-        for _ in $(${pkgs.coreutils}/bin/seq 1 30); do
-          ${pkgs.mysql84}/bin/mysqladmin -S /run/mysqld8/mysqld.sock -u root ping >/dev/null 2>&1 && break
-          ${pkgs.coreutils}/bin/sleep 1
-        done
-        ${pkgs.mysql84}/bin/mysql -S /run/mysqld8/mysqld.sock -u root -e "
-          ALTER USER root@localhost IDENTIFIED WITH auth_socket;
-          CREATE USER IF NOT EXISTS 'xjle'@'localhost' IDENTIFIED WITH auth_socket;
-          GRANT ALL PRIVILEGES ON *.* TO 'xjle'@'localhost' WITH GRANT OPTION;
-          FLUSH PRIVILEGES;" || true
+          --user=mysql8 --datadir=/var/lib/mysql8 --basedir=${pkgs.mysql84} \
+          --init-file=/etc/mysql8/init.sql
       '';
       serviceConfig = {
         Type = "simple";

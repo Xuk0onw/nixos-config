@@ -76,6 +76,12 @@ Personal NixOS flake for `xjle`, with integrated Home Manager. Flake target
 
 ## Non-obvious ownership and gotchas
 
+- Intentional, do not flag in audits: firewall port `53317` stays open for the
+  owner's KDE Connect setup; CI actions and OpenCode plugins (`@main`,
+  `@latest`, unversioned) use moving references because the owner prefers
+  automatic updates; CPU boost stays disabled on both laptops for temperature
+  control (enabled boost idled at ~70°C under Steam), while battery/TLP
+  policy itself applies to both machines.
 - Keep NVIDIA container integration (`docker-nvidia`) desktop-only; shared Docker
   is enabled but has `enableOnBoot = false`. Do not move GPU settings into `common`.
 - All extra caches live in `modules/nixos/binary-caches.nix`, including numtide.

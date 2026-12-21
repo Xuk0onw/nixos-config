@@ -44,9 +44,10 @@ rules; this is the short list of why things are the way they are.
 - Thinkpad: `swapDevices = lib.mkForce [ ];` in `modules/nixos/thinkpad.nix`
   works around the generated `devices/*.nix` empty swap device. Do not edit
   generated `devices/*.nix`.
-- VirtualBox (`modules/nixos/desktop/vm.nix`) must keep `enableKvm = true` and
-  `addNetworkInterface = false`: with the pinned nixpkgs, the default mode
-  calls a broken `virtualbox.override` and fails evaluation.
+- VirtualBox (`modules/nixos/desktop/vm.nix`) sets neither `enableKvm` nor
+  `addNetworkInterface`: with the current pinned nixpkgs the defaults
+  (`false`/`true`) evaluate fine (explicit settings were removed 2026-12-08).
+  Runtime behavior is unverified — recheck before re-adding explicit values.
 - `virtualisation.vmVariant` (in `settings`) makes `nixos-rebuild build-vm`
   possible, but the VM inherits hardware aspects (NVIDIA, CachyOS kernel), so
   boot-in-VM is hinted, not guaranteed.
