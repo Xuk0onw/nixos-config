@@ -9,6 +9,18 @@ Personal NixOS flake for `xjle`, with integrated Home Manager. Flake target
   attributes, and expected results. It defaults to `iets eval` with a reported
   `nix eval` fallback. If unavailable or permission-denied, report incomplete
   validation; do not bypass it. `nix-eval` runs checks without delegating again.
+- Audit delegation (defined in
+  `modules/home/config/opencode/opencode.jsonc`; no orchestrator agent — the
+  parent launches reviewers and synthesizes): for routine changes launch only
+  the relevant read-only reviewer — `nix-audit-system` for NixOS system
+  options (`modules/nixos/**`: boot, kernel, hardware, drivers, networking,
+  services, security), `nix-audit-home` for Home Manager (`modules/home/**`:
+  dotfiles, shells, sessions, application configs), or `nix-audit-flake` for
+  structure (module wiring, host boundaries, dependency pins, CI,
+  duplication). For full, shared, or cross-cutting audits launch all three in
+  parallel alongside `nix-eval`, and deduplicate any overlapping findings.
+  Reviewers report only concrete in-scope problems; option correctness inside
+  an aspect belongs to the system/home reviewer, not the flake reviewer.
 - Full module evaluation without building or activating:
   `nix eval --raw /etc/nixos#checks.x86_64-linux.desktop.drvPath`.
   Substitute `thinkpad` for the other host; check both for shared changes.

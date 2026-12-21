@@ -9,7 +9,7 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "flake-schemas": "github:DeterminateSystems/flake-schemas",
     "git-hooks": "github:cachix/git-hooks.nix",
-    "helium": "github:schembriaiden/helium-browser-nix-flake",
+    "helium": "github:tomsch/helium-nix",
     "home-manager": "github:nix-community/home-manager",
     "iets": "github:numtide/iets",
     "imagegen-skills": "github:Leonxlnx/imagegen-skills",
@@ -131,11 +131,11 @@
   },
   "helium": {
     "type": "github",
-    "owner": "schembriaiden",
-    "repo": "helium-browser-nix-flake",
-    "rev": "4166bc4dcc5468aace6e279b5b90fe3765e204d0",
-    "narHash": "sha256-JF1ecclZ4c9Ttkzw7O7Ne+NZGm2C74OaVBpD+dgXxaU=",
-    "lastModified": 1797655202,
+    "owner": "tomsch",
+    "repo": "helium-nix",
+    "rev": "a4c8a2656272448430efe316bdea7c9c9ce790b0",
+    "narHash": "sha256-GXnn9t0ixBJSHm+kmJj0So/lwOx7Vp3LDtUbO9UIrh0=",
+    "lastModified": 1797594800,
     "public": true
   },
   "home-manager": {
@@ -173,12 +173,12 @@
     "type": "github",
     "owner": "pbakaus",
     "repo": "impeccable",
-    "rev": "ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f",
-    "narHash": "sha256-Y6SEk/GlT2cPLqr/1/P/8s51meS6mV4r4jmZVtyMnQs=",
-    "lastModified": 1797744173,
+    "rev": "509ebf43a9540fce3ce67f904ce05768db76649d",
+    "narHash": "sha256-nXN2QQWyEDqOiIHonnqftOKpOWJ7FbiZpun8IYEnjGI=",
+    "lastModified": 1797841504,
     "archive": {
-      "hash": "sha256-zF8KIAiYkNsQlJYBrpfnWSAci1uTlOsnYP9gqambWdE=",
-      "outHash": "sha256-tTxgypiObwpKS6385WOzpIfp/8L79R2+Py8AWHyhCGk="
+      "hash": "sha256-bq0TrHadrHsfOeVQGXAjyYhNe4o1bIU6KiVXA0rPTNw=",
+      "outHash": "sha256-LP98GlKEuQMYC2cgjz9hxLdxuxFrUImQyMAGk7mnYis="
     },
     "public": true
   },
@@ -203,9 +203,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "413e23fe4d8be2d4316dfb80a2049beefc77c26a",
-    "narHash": "sha256-8PgsEoiLdIy7XZ0ET8WMVpYt9OR8FIYdNXTB9omg9kY=",
-    "lastModified": 1797765218,
+    "rev": "0514d242fe44cc40c30fc344e2084b05e8ec04fc",
+    "narHash": "sha256-kH3yOaAsoMD9OuveGpuv0q1bkbr73Rfu18eJtKN04ws=",
+    "lastModified": 1797827212,
     "public": true
   },
   "mac-style-plymouth": {

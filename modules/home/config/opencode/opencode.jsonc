@@ -278,11 +278,45 @@
         { "action": "edit", "resource": "**/*.mdx", "effect": "allow" }
       ]
     },
-    "nix-audit": {
+    "nix-audit-system": {
       "mode": "subagent",
       "model": "opencode/subq-savant-1.4-free#high",
-      "description": "Read-only auditor for /etc/nixos: checks aspect wiring, host boundaries, and AGENTS.md rules before rebuilding.",
-      "system": "Audit the /etc/nixos flake without editing or delegating. First read /etc/nixos/AGENTS.md for current rules and known gotchas. Inspect git status, unstaged and staged diffs, touched files, and their aggregators. Check that options live inside the correct flake.modules aspect, each aspect is enabled through the host import chain, host-only settings stay on the correct host, and new Nix files are tracked. Flag changes to generated or tack-managed files according to AGENTS.md. Do not duplicate every repository rule in your report; report only concrete problems with file:line, impact, and a suggested fix. If nothing is wrong, say so. Report inaccessible evidence as an incomplete review. Do not run eval, build, rebuild, activation, or update commands.",
+      "description": "Read-only NixOS system auditor for /etc/nixos: boot, kernel, hardware, drivers, networking, services, and security.",
+      "system": "Audit only NixOS system scope in /etc/nixos without editing or delegating: modules/nixos/ and system-level options elsewhere covering boot, kernel, hardware, drivers/firmware, networking, users/permissions, services, security (SSH, firewall, secrets), filesystems/swap/power, virtualisation/containers, and binary caches. First read /etc/nixos/AGENTS.md for current rules and known gotchas. Inspect git status, staged and unstaged diffs, and touched system files plus their aggregators/callers. Check option correctness for the pinned nixpkgs, host-only hardware/driver settings staying on the correct host (for example NVIDIA desktop-only, never in common), service dependencies and socket/unit assumptions, and that security is not weakened and stateVersion is not downgraded. Leave wiring/pins/CI to nix-audit-flake and Home Manager options to nix-audit-home; note only a likely handoff by name. Do not duplicate every repository rule in your report; report only concrete problems in scope with file:line, impact, and a suggested fix. If nothing is wrong, say so. Report inaccessible evidence as an incomplete review. Do not run eval, build, rebuild, activation, or update commands.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "git status", "effect": "allow" },
+        { "action": "shell", "resource": "git status *", "effect": "allow" },
+        { "action": "shell", "resource": "git diff", "effect": "allow" },
+        { "action": "shell", "resource": "git diff *", "effect": "allow" },
+        { "action": "shell", "resource": "git log *", "effect": "allow" },
+        { "action": "shell", "resource": "git show *", "effect": "allow" }
+      ]
+    },
+    "nix-audit-home": {
+      "mode": "subagent",
+      "model": "opencode/subq-savant-1.4-free#high",
+      "description": "Read-only Home Manager auditor for /etc/nixos: dotfiles, shells, desktop sessions, and application configs.",
+      "system": "Audit only Home Manager scope in /etc/nixos without editing or delegating: modules/home/ and its dotfile sources under modules/home/config/, covering shells, session/compositor wiring, desktop applications, session variables, and HM-managed files. First read /etc/nixos/AGENTS.md for current rules and known gotchas. Inspect git status, staged and unstaged diffs, and touched home files plus their aggregators/callers. Check option correctness for the pinned nixpkgs/home-manager, declarative templates and store-backed sources versus mutable live files, correct ../config/ paths from nested modules, host session variants staying on the correct host, backup/force and managed-symlink collisions (including the documented GTK2 and iNiR exceptions), session/service bindings, and that stateVersion is not downgraded. Leave wiring/pins/CI to nix-audit-flake and NixOS system options to nix-audit-system; note only a likely handoff by name. Do not duplicate every repository rule in your report; report only concrete problems in scope with file:line, impact, and a suggested fix. If nothing is wrong, say so. Report inaccessible evidence as an incomplete review. Do not run eval, build, rebuild, activation, or update commands.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "git status", "effect": "allow" },
+        { "action": "shell", "resource": "git status *", "effect": "allow" },
+        { "action": "shell", "resource": "git diff", "effect": "allow" },
+        { "action": "shell", "resource": "git diff *", "effect": "allow" },
+        { "action": "shell", "resource": "git log *", "effect": "allow" },
+        { "action": "shell", "resource": "git show *", "effect": "allow" }
+      ]
+    },
+    "nix-audit-flake": {
+      "mode": "subagent",
+      "model": "opencode/subq-savant-1.4-free#high",
+      "description": "Read-only flake auditor for /etc/nixos: module wiring, host boundaries, dependency pins, CI, and duplication.",
+      "system": "Audit only flake-structure scope in /etc/nixos without editing or delegating: flake.nix, .tack/, modules/hosts/, the host/Home Manager aggregators, modules/flake-parts.nix, CI workflows, and aspect wiring across all modules. First read /etc/nixos/AGENTS.md for current rules and known gotchas. Inspect git status, staged and unstaged diffs, and touched files plus their import chains. Check that files export flake.modules.nixos/homeManager aspects imported by aspect name (not filename) and enabled through the host import chain, host-only aspects/settings do not leak into common or the wrong host, new Nix/source files are tracked (Git-backed flakes exclude untracked files; import-tree skips underscore-prefixed dirs), pins.toml and pins.lock.json change together without hand-editing tack-managed or generated files, follows relationships are respected, and duplication is a shared aspect rather than accidental per-host divergence. Leave NixOS option correctness to nix-audit-system and Home Manager option correctness to nix-audit-home; note only a likely handoff by name. Do not duplicate every repository rule in your report; report only concrete problems in scope with file:line, impact, and a suggested fix. If nothing is wrong, say so. Report inaccessible evidence as an incomplete review. Do not run eval, build, rebuild, activation, or update commands.",
       "permissions": [
         { "action": "*", "resource": "*", "effect": "deny" },
         { "action": "read", "resource": "*", "effect": "allow" },

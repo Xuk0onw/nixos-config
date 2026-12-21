@@ -34,12 +34,6 @@ nixpkgs = "nixpkgs"
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"
 
-[inputs.helium]
-url = "github:schembriaiden/helium-browser-nix-flake"
-
-[inputs.helium.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.home-manager]
 url = "github:nix-community/home-manager"
 
@@ -184,3 +178,9 @@ nixpkgs = "nixpkgs"
 
 [inputs.flake-schemas]
 url = "github:DeterminateSystems/flake-schemas"
+
+[inputs.helium]
+url = "github:tomsch/helium-nix"
+
+[inputs.helium.follows]
+nixpkgs = "nixpkgs"
