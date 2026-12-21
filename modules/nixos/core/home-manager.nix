@@ -9,7 +9,7 @@
       useUserPackages = true;
       backupFileExtension = "backup";
       sharedModules = [ inputs.nixvim.homeModules.nixvim ];
-      users.xjle.imports = [ config.flake.modules.homeManager.base ];
+      users.xjle.imports = [ config.flake.modules.homeManager.common ];
     };
   };
 }

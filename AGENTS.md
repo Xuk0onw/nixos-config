@@ -13,8 +13,10 @@ Personal NixOS flake for `xjle`, with integrated Home Manager. Flake target
   `modules/home/config/opencode/opencode.jsonc`; no orchestrator agent — the
   parent launches reviewers and synthesizes): for routine changes launch only
   the relevant read-only reviewer — `nix-audit-system` for NixOS system
-  options (`modules/nixos/**`: boot, kernel, hardware, drivers, networking,
-  services, security), `nix-audit-home` for Home Manager (`modules/home/**`:
+  options (`modules/nixos/**` plus `modules/hosts/*/system.nix` and
+  `modules/hosts/*/hardware.nix`: boot, kernel, hardware, drivers, networking,
+  services, security), `nix-audit-home` for Home Manager (`modules/home/**`
+  plus `modules/hosts/*/home.nix`:
   dotfiles, shells, sessions, application configs), or `nix-audit-flake` for
   structure (module wiring, host boundaries, dependency pins, CI,
   duplication). For full, shared, or cross-cutting audits launch all three in
@@ -46,10 +48,11 @@ Personal NixOS flake for `xjle`, with integrated Home Manager. Flake target
   NixOS/Home Manager modules: export `flake.modules.nixos.<aspect>` or
   `flake.modules.homeManager.<aspect>`.
 - Discovery does not enable an aspect. Follow the import chain:
-  `modules/hosts/<host>.nix` → `modules/nixos/<host>.nix` → `common.nix`;
-  Home Manager combines `modules/home/base.nix` and `modules/home/<host>.nix`.
+  `modules/hosts/<host>/default.nix` → `modules/hosts/<host>/system.nix` →
+  `modules/nixos/common.nix`; Home Manager combines `modules/home/common.nix`
+  and `modules/hosts/<host>/home.nix`.
   Add new aspects to the appropriate aggregator.
-- Import exported aspect names, not filenames (`desktop/olama.nix` exports
+- Import exported aspect names, not filenames (`services/ollama.nix` exports
   `ollama`); one file can export multiple aspects.
 - Capture `inputs` and the flake-level `config` in the outer module function;
   host differences use named aspects, not `device`/`hw_file` special arguments.
@@ -60,7 +63,7 @@ Personal NixOS flake for `xjle`, with integrated Home Manager. Flake target
   Store-backed Home Manager files need the NixOS rebuild, not standalone
   `home-manager switch`. Nested app/shell/session modules use `../config/...`.
 - Do not edit generated `devices/*.nix`. Preserve the Thinkpad's
-  `swapDevices = lib.mkForce [ ];` workaround in `modules/nixos/thinkpad.nix`.
+  `swapDevices = lib.mkForce [ ];` workaround in `modules/hosts/thinkpad/system.nix`.
 - Both system and Home Manager state versions are `26.11`; do not downgrade them.
 
 ## Dependency pins
@@ -84,7 +87,7 @@ Personal NixOS flake for `xjle`, with integrated Home Manager. Flake target
   policy itself applies to both machines.
 - Keep NVIDIA container integration (`docker-nvidia`) desktop-only; shared Docker
   is enabled but has `enableOnBoot = false`. Do not move GPU settings into `common`.
-- All extra caches live in `modules/nixos/binary-caches.nix`, including numtide.
+- All extra caches live in `modules/nixos/core/binary-caches.nix`, including numtide.
   Use `extra-substituters` / `extra-trusted-public-keys`, not replacements that
   remove the default NixOS cache.
 - Niri/Umbriel host variants come from `modules/home/session/{niri,umbriel}.nix`;
@@ -108,8 +111,8 @@ Personal NixOS flake for `xjle`, with integrated Home Manager. Flake target
   EGM needs its whole bundle (`agents/` and `resources/`), not just `skills/`.
 - Reuse the Playwright wrapper/environment in `modules/home/user.nix` instead of
   downloading browsers. Keep `playwright-driver.browsers`.
-- LAMP (`modules/nixos/desktop/lamp.nix`) is currently disabled in the desktop
-  aggregator. MariaDB uses 3306; `mysql8` uses 3307 and `/run/mysqld8/mysqld.sock`.
+- LAMP (`modules/nixos/services/lamp.nix`) is currently disabled in the desktop
+  host system module. MariaDB uses 3306; `mysql8` uses 3307 and `/run/mysqld8/mysqld.sock`.
   Preserve `mysql8`'s `Type = "simple"`/socket auth and PHP-FPM's
   `pm.min_spare_servers` / `pm.max_spare_servers`.
   Laravel scaffolds at boot as `xjle` with network access, not at build time;

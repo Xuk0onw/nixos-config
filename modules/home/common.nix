@@ -1,7 +1,7 @@
 { config, ... }:
 
 {
-  flake.modules.homeManager.base = {
+  flake.modules.homeManager.common = {
     imports = with config.flake.modules.homeManager; [
       user
       fish

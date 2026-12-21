@@ -26,9 +26,9 @@ Home Manager runs as a NixOS module, so the same rebuild applies user settings a
 | Path | What belongs here |
 | --- | --- |
 | [`flake.nix`](flake.nix) | Entry point: loads pinned inputs and imports the module tree. |
-| [`modules/hosts/`](modules/hosts/) | Flake outputs for `desktop` and `thinkpad`. |
-| [`modules/nixos/`](modules/nixos/) | System settings and services. Start with `common.nix` for both hosts or `desktop.nix` and `thinkpad.nix` for one host. |
-| [`modules/home/`](modules/home/) | Home Manager settings. `base.nix` collects shared settings; the host files select machine-specific apps and sessions. |
+| [`modules/hosts/<host>/`](modules/hosts/) | Everything host-specific: `default.nix` (flake output), `system.nix`, `home.nix`, `hardware.nix` (generated device import). |
+| [`modules/nixos/`](modules/nixos/) | Shared system aspects grouped by `core/`, `hardware/`, `services/`, `programs/`. Start with `common.nix` for both hosts. |
+| [`modules/home/`](modules/home/) | Home Manager settings (`apps/`, `shell/`, `session/`, `services/`). `common.nix` collects shared settings; `modules/hosts/<host>/home.nix` selects machine-specific apps and sessions. |
 | [`modules/home/config/`](modules/home/config/) | Dotfile sources installed by Home Manager. Edit them here and rebuild. |
 | [`devices/`](devices/) | Generated hardware configurations for the two machines. |
 

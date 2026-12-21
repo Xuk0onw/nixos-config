@@ -22,7 +22,8 @@ rules; this is the short list of why things are the way they are.
 - Configuration files are flake-parts modules exporting aspects
   (`flake.modules.nixos.<aspect>` / `flake.modules.homeManager.<aspect>`).
   Discovery does not enable an aspect; follow
-  `modules/hosts/<host>.nix` -> `modules/nixos/<host>.nix` -> `common.nix`.
+  `modules/hosts/<host>/default.nix` -> `modules/hosts/<host>/system.nix` ->
+  `modules/nixos/common.nix`.
 - Import exported aspect names, not filenames.
 - Stage new module files with `git add <path>` before evaluation: Git-backed
   flakes exclude untracked files.
@@ -41,10 +42,10 @@ rules; this is the short list of why things are the way they are.
 
 ## Host specifics
 
-- Thinkpad: `swapDevices = lib.mkForce [ ];` in `modules/nixos/thinkpad.nix`
+- Thinkpad: `swapDevices = lib.mkForce [ ];` in `modules/hosts/thinkpad/system.nix`
   works around the generated `devices/*.nix` empty swap device. Do not edit
   generated `devices/*.nix`.
-- VirtualBox (`modules/nixos/desktop/vm.nix`) sets neither `enableKvm` nor
+- VirtualBox (`modules/nixos/services/vm.nix`) sets neither `enableKvm` nor
   `addNetworkInterface`: with the current pinned nixpkgs the defaults
   (`false`/`true`) evaluate fine (explicit settings were removed 2026-12-08).
   Runtime behavior is unverified — recheck before re-adding explicit values.

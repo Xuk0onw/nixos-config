@@ -40,7 +40,7 @@
     };
     systemd.services.NetworkManager-wait-online.enable = false;
 
-    # SSH keys use Home Manager's ssh-agent (home-services.nix); GnuPG agent here
+    # SSH keys use Home Manager's ssh-agent (home/services/services.nix); GnuPG agent here
     # is for GPG only — enableSSHSupport would compete for SSH_AUTH_SOCK.
     programs.gnupg.agent.enable = true;
 
