@@ -26,7 +26,6 @@
     };
     services.power-profiles-daemon.enable = false;
     services.fstrim.enable = true;
-    services.acpid.enable = true;
     services.xserver.enable = true;
     services.displayManager.sddm.enable = true;
     services.desktopManager.plasma6.enable = true;

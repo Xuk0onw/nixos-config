@@ -3,6 +3,8 @@
 {
   flake.modules.nixos.nvidia = { config, ... }: {
     services.xserver.videoDrivers = [ "nvidia" ];
+    # nixpkgs nvidia.nix mkDefaults acpid on; logind handles power events.
+    services.acpid.enable = false;
     hardware.nvidia = {
       modesetting.enable = true;
       open = true;

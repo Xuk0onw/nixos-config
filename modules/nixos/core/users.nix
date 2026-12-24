@@ -12,8 +12,6 @@
       ];
       packages = with pkgs; [
         tree
-        obsidian
-        bitwarden-desktop
       ];
     };
   };
