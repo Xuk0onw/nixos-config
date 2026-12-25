@@ -1,0 +1,58 @@
+name: dependency security
+
+on:
+  schedule:
+    - cron: "23 2 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [desktop, thinkpad]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Scan ${{ matrix.host }} dependencies
+        id: scan
+        env:
+          HOST: ${{ matrix.host }}
+        run: |
+          nix run github:tiiuae/sbomnix/v1.10.0#vulnxscan -- \
+            ".#nixosConfigurations.${HOST}.config.system.build.toplevel" \
+            --buildtime --out "vulnerabilities-${HOST}.csv"
+
+      - name: Summarize scan
+        if: ${{ !cancelled() && steps.scan.outcome != 'skipped' }}
+        env:
+          HOST: ${{ matrix.host }}
+          SCAN_OUTCOME: ${{ steps.scan.outcome }}
+        run: |
+          {
+            printf '### %s dependency scan\n\n' "$HOST"
+            if [ "$SCAN_OUTCOME" != success ]; then
+              echo "Scan failed. See the scan log for details."
+            elif [ -f "vulnerabilities-${HOST}.csv" ]; then
+              echo "Potential vulnerabilities reported. See the CSV artifact or scan log."
+            else
+              echo "The scanner reported no vulnerabilities."
+            fi
+            echo
+            echo "This advisory scan includes build-time dependencies."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload vulnerability report
+        if: ${{ !cancelled() && hashFiles(format('vulnerabilities-{0}.csv', matrix.host)) != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vulnerabilities-${{ matrix.host }}
+          path: vulnerabilities-${{ matrix.host }}.csv
+          if-no-files-found: error
+          retention-days: 14
