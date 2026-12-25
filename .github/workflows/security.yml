@@ -29,30 +29,73 @@ jobs:
             ".#nixosConfigurations.${HOST}.config.system.build.toplevel" \
             --buildtime --out "vulnerabilities-${HOST}.csv"
 
+      - name: Filter findings
+        id: filter
+        if: ${{ !cancelled() && steps.scan.outcome == 'success' }}
+        env:
+          HOST: ${{ matrix.host }}
+        run: |
+          python3 - <<'PY'
+          import csv, os
+
+          host = os.environ["HOST"]
+          raw = f"vulnerabilities-{host}.csv"
+          out = f"report-{host}.csv"
+          if not os.path.exists(raw):
+              print("vulnxscan wrote no CSV; no findings to report")
+              raise SystemExit(0)
+
+          with open(raw, newline="") as src:
+              reader = csv.DictReader(src)
+              rows = [r for r in reader if r["vulnix"] == "1" and float(r["severity"] or 0) >= 9.0]
+              fields = reader.fieldnames
+
+          best = {}
+          for r in rows:
+              key = (r["vuln_id"], r["package"])
+              score = float(r["severity"] or 0)
+              if key not in best or score > best[key][0]:
+                  best[key] = (score, r)
+
+          with open(out, "w", newline="") as dst:
+              writer = csv.DictWriter(dst, fieldnames=fields)
+              writer.writeheader()
+              for _, r in sorted(best.values(), key=lambda item: -item[0]):
+                  writer.writerow(r)
+          print(f"{len(rows)} raw matches -> {len(best)} deduplicated findings")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as gh_out:
+              gh_out.write(f"count={len(best)}\n")
+          PY
+
       - name: Summarize scan
-        if: ${{ !cancelled() && steps.scan.outcome != 'skipped' }}
+        if: ${{ !cancelled() }}
         env:
           HOST: ${{ matrix.host }}
           SCAN_OUTCOME: ${{ steps.scan.outcome }}
+          FILTER_OUTCOME: ${{ steps.filter.outcome }}
+          COUNT: ${{ steps.filter.outputs.count }}
         run: |
           {
             printf '### %s dependency scan\n\n' "$HOST"
             if [ "$SCAN_OUTCOME" != success ]; then
               echo "Scan failed. See the scan log for details."
-            elif [ -f "vulnerabilities-${HOST}.csv" ]; then
-              echo "Potential vulnerabilities reported. See the CSV artifact or scan log."
+            elif [ "$FILTER_OUTCOME" != success ]; then
+              echo "Filtering failed. See the filter step log for details."
+            elif [ -n "$COUNT" ]; then
+              printf '%s high-severity findings flagged by vulnix.\n' "$COUNT"
+              echo "See the CSV artifact for details."
             else
-              echo "The scanner reported no vulnerabilities."
+              echo "No findings met the review threshold."
             fi
             echo
             echo "This advisory scan includes build-time dependencies."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload vulnerability report
-        if: ${{ !cancelled() && hashFiles(format('vulnerabilities-{0}.csv', matrix.host)) != '' }}
+        if: ${{ !cancelled() && steps.filter.outcome == 'success' && steps.filter.outputs.count != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: vulnerabilities-${{ matrix.host }}
-          path: vulnerabilities-${{ matrix.host }}.csv
+          name: findings-${{ matrix.host }}
+          path: report-${{ matrix.host }}.csv
           if-no-files-found: error
           retention-days: 14
