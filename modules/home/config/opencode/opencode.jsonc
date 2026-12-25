@@ -13,6 +13,11 @@
   "compaction": {
     "auto": false
   },
+  // === Hierarchical Delegation ===
+  // Depth 2: main chat -> lead agent -> specialist. Specialists may not delegate further.
+  "experimental": {
+    "subagent_depth": 2
+  },
   // === Providers ===
   // NOTE: limit.context only tells OpenCode the size. Ollama must ALSO be set
   // to the same num_ctx (OLLAMA_CONTEXT_LENGTH=32768), or it silently truncates.
@@ -129,8 +134,22 @@
       "model": "opencode/nemotron-3.5-lightning-free"
     },
     "plan": {
-      "model": "opencode/subq-savant-1.4-free#high",
+      "model": "opencode/muse-ember-1.1-free#medium",
       "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "tutor", "effect": "allow" },
+        { "action": "subagent", "resource": "debugger", "effect": "allow" },
+        { "action": "subagent", "resource": "system-analyst", "effect": "allow" },
+        { "action": "subagent", "resource": "research", "effect": "allow" },
+        { "action": "subagent", "resource": "egm-zoom-out", "effect": "allow" },
+        { "action": "subagent", "resource": "egm-comprehension", "effect": "allow" },
+        { "action": "subagent", "resource": "egm-design", "effect": "allow" },
+        { "action": "subagent", "resource": "egm-structural", "effect": "allow" },
+        { "action": "subagent", "resource": "egm-style", "effect": "allow" },
+        { "action": "subagent", "resource": "egm-implementation-readiness", "effect": "allow" },
+        { "action": "subagent", "resource": "egm-codebase-details", "effect": "allow" },
+        { "action": "subagent", "resource": "egm-inventive-catalyst", "effect": "allow" },
+        { "action": "subagent", "resource": "nix-eval", "effect": "allow" },
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "git status", "effect": "allow" },
@@ -153,6 +172,102 @@
     },
     "general": {
       "model": "opencode/hy4-flash-free#none"
+    },
+    // === Lead Agents (depth 2: main chat -> lead -> specialist) ===
+    "lead-frontend": {
+      "mode": "subagent",
+      "model": "opencode/muse-ember-1.1-free#medium",
+      "description": "Frontend lead - coordinates UI implementation, codebase exploration, and browser testing.",
+      "system": "Coordinate frontend work only through your permitted specialists. Launch at most 3 concurrently by default, give each a complete prompt with disjoint file ownership, never assign overlapping edits, verify results, and return a concise summary with file:line references.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "read", "resource": "*.env", "effect": "deny" },
+        { "action": "read", "resource": "*.env.*", "effect": "deny" },
+        { "action": "read", "resource": "*.env-*", "effect": "deny" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "subagent", "resource": "frontend", "effect": "allow" },
+        { "action": "subagent", "resource": "explore", "effect": "allow" },
+        { "action": "subagent", "resource": "test-writer", "effect": "allow" }
+      ]
+    },
+    "lead-backend": {
+      "mode": "subagent",
+      "model": "opencode/muse-ember-1.1-free#medium",
+      "description": "Backend lead - coordinates general implementation, database design, debugging, and tests.",
+      "system": "Coordinate backend work only through your permitted specialists. Launch at most 3 concurrently by default, give each a complete prompt with disjoint file ownership, never assign overlapping edits, verify results, and return a concise summary with file:line references.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "read", "resource": "*.env", "effect": "deny" },
+        { "action": "read", "resource": "*.env.*", "effect": "deny" },
+        { "action": "read", "resource": "*.env-*", "effect": "deny" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "subagent", "resource": "general", "effect": "allow" },
+        { "action": "subagent", "resource": "database", "effect": "allow" },
+        { "action": "subagent", "resource": "debugger", "effect": "allow" },
+        { "action": "subagent", "resource": "test-writer", "effect": "allow" }
+      ]
+    },
+    "lead-quality": {
+      "mode": "subagent",
+      "model": "opencode/hy4-flash-free#high",
+      "description": "Quality lead - coordinates code review, security audit, tests, and EGM reviewers.",
+      "system": "Coordinate quality work only through your permitted specialists. Launch only relevant reviewers, at most 3 concurrently by default; reserve all eight EGM reviewers for significant architectural changes or explicit requests. Give each a complete prompt, deduplicate overlapping findings, verify evidence, and return a concise ranked summary with file:line references. Do not delegate to other leads.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "read", "resource": "*.env", "effect": "deny" },
+        { "action": "read", "resource": "*.env.*", "effect": "deny" },
+        { "action": "read", "resource": "*.env-*", "effect": "deny" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "subagent", "resource": "code-review", "effect": "allow" },
+        { "action": "subagent", "resource": "security", "effect": "allow" },
+        { "action": "subagent", "resource": "test-writer", "effect": "allow" },
+        { "action": "subagent", "resource": "egm-*", "effect": "allow" }
+      ]
+    },
+    "lead-nixos": {
+      "mode": "subagent",
+      "model": "opencode/hy4-flash-free#high",
+      "description": "NixOS lead - coordinates system, Home Manager, and flake audits plus evaluation.",
+      "system": "Coordinate NixOS work only through your permitted specialists. For routine changes launch only the relevant reviewer; for full, shared, or cross-cutting audits launch all three reviewers in parallel alongside nix-eval. Pass hosts, attributes, and expected results to nix-eval. Never bypass a failed or denied evaluation; report it as incomplete. Deduplicate findings and return a concise summary with file:line references. Do not delegate to other leads. First read /etc/nixos/AGENTS.md.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "read", "resource": "*.env", "effect": "deny" },
+        { "action": "read", "resource": "*.env.*", "effect": "deny" },
+        { "action": "read", "resource": "*.env-*", "effect": "deny" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "subagent", "resource": "nix-audit-system", "effect": "allow" },
+        { "action": "subagent", "resource": "nix-audit-home", "effect": "allow" },
+        { "action": "subagent", "resource": "nix-audit-flake", "effect": "allow" },
+        { "action": "subagent", "resource": "nix-eval", "effect": "allow" }
+      ]
+    },
+    "lead-research": {
+      "mode": "subagent",
+      "model": "opencode/hy4-flash-free#none",
+      "description": "Research lead - coordinates web research, requirements analysis, exploration, tutoring, and docs.",
+      "system": "Coordinate research work only through your permitted specialists. Launch at most 3 concurrently by default, give each a complete prompt, avoid overlapping investigations, verify sources and evidence, and return a concise summary with citations or file:line references. Do not delegate to other leads. Handle trivial questions yourself without delegation.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "read", "resource": "*.env", "effect": "deny" },
+        { "action": "read", "resource": "*.env.*", "effect": "deny" },
+        { "action": "read", "resource": "*.env-*", "effect": "deny" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "subagent", "resource": "research", "effect": "allow" },
+        { "action": "subagent", "resource": "system-analyst", "effect": "allow" },
+        { "action": "subagent", "resource": "explore", "effect": "allow" },
+        { "action": "subagent", "resource": "tutor", "effect": "allow" },
+        { "action": "subagent", "resource": "docs", "effect": "allow" }
+      ]
     },
     "tutor": {
       "mode": "subagent",
@@ -218,7 +333,7 @@
     },
     "system-analyst": {
       "mode": "subagent",
-      "model": "opencode/subq-savant-1.4-free#high",
+      "model": "opencode/muse-ember-1.1-free#medium",
       "description": "Read-only analysis of requirements, business processes, SRS, UML, DFD and BPMN.",
       "system": "Identify actors, goals, constraints and exceptions. Separate assumptions from evidence and connect requirements to acceptance criteria. Use grilling for requested stress tests and codebase-design for software boundaries. Return the requested analysis or diagram inline and send unresolved questions to the parent.",
       "permissions": [
@@ -251,6 +366,7 @@
       "description": "Security auditor - scans for vulnerabilities using Snyk tools (SCA, SAST, IaC, container). Read-only, reports findings without modification.",
       "system": "Perform read-only defensive reviews. Use available Snyk tools for relevant scans and Context7 to verify library-specific remediation. Report evidence, impact and fixes concisely. Identify unavailable scans explicitly. Do not delegate.",
       "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "*", "effect": "deny" }
       ]
     },
@@ -260,6 +376,7 @@
       "description": "Test specialist - generates comprehensive unit, integration, and e2e tests. Can only write to test files.",
       "system": "Follow existing test patterns and edit only permitted test files. Use playwright-cli for browser scenarios and Context7 for unfamiliar testing APIs. Cover the requested behavior and relevant failure cases. Report which tests ran and any gaps. Do not delegate.",
       "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "**/*.test.ts", "effect": "allow" },
         { "action": "edit", "resource": "**/*.spec.ts", "effect": "allow" },
@@ -273,6 +390,7 @@
       "description": "Documentation writer - generates and updates markdown docs, READMEs, and guides. Can only write to .md/.mdx files.",
       "system": "Edit only Markdown and MDX. Check examples against the project and use Context7 to verify external APIs when needed. Explain prerequisites and commands concisely for the intended reader. Do not delegate.",
       "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "**/*.md", "effect": "allow" },
         { "action": "edit", "resource": "**/*.mdx", "effect": "allow" }
@@ -280,7 +398,7 @@
     },
     "nix-audit-system": {
       "mode": "subagent",
-      "model": "opencode/subq-savant-1.4-free#high",
+      "model": "opencode/hy4-flash-free#high",
       "description": "Read-only NixOS system auditor for /etc/nixos: boot, kernel, hardware, drivers, networking, services, and security.",
       "system": "Audit only NixOS system scope in /etc/nixos without editing or delegating: modules/nixos/, modules/hosts/*/system.nix and modules/hosts/*/hardware.nix, and system-level options elsewhere covering boot, kernel, hardware, drivers/firmware, networking, users/permissions, services, security (SSH, firewall, secrets), filesystems/swap/power, virtualisation/containers, and binary caches. First read /etc/nixos/AGENTS.md for current rules and known gotchas. Inspect git status, staged and unstaged diffs, and touched system files plus their aggregators/callers. Check option correctness for the pinned nixpkgs, host-only hardware/driver settings staying on the correct host (for example NVIDIA desktop-only, never in common), service dependencies and socket/unit assumptions, and that security is not weakened and stateVersion is not downgraded. Leave wiring/pins/CI to nix-audit-flake and Home Manager options to nix-audit-home; note only a likely handoff by name. Do not duplicate every repository rule in your report; report only concrete problems in scope with file:line, impact, and a suggested fix. If nothing is wrong, say so. Report inaccessible evidence as an incomplete review. Do not run eval, build, rebuild, activation, or update commands.",
       "permissions": [
@@ -297,7 +415,7 @@
     },
     "nix-audit-home": {
       "mode": "subagent",
-      "model": "opencode/subq-savant-1.4-free#high",
+      "model": "opencode/hy4-flash-free#none",
       "description": "Read-only Home Manager auditor for /etc/nixos: dotfiles, shells, desktop sessions, and application configs.",
       "system": "Audit only Home Manager scope in /etc/nixos without editing or delegating: modules/home/, modules/hosts/*/home.nix, and its dotfile sources under modules/home/config/, covering shells, session/compositor wiring, desktop applications, session variables, and HM-managed files. First read /etc/nixos/AGENTS.md for current rules and known gotchas. Inspect git status, staged and unstaged diffs, and touched home files plus their aggregators/callers. Check option correctness for the pinned nixpkgs/home-manager, declarative templates and store-backed sources versus mutable live files, correct ../config/ paths from nested modules, host session variants staying on the correct host, backup/force and managed-symlink collisions (including the documented GTK2 and iNiR exceptions), session/service bindings, and that stateVersion is not downgraded. Leave wiring/pins/CI to nix-audit-flake and NixOS system options to nix-audit-system; note only a likely handoff by name. Do not duplicate every repository rule in your report; report only concrete problems in scope with file:line, impact, and a suggested fix. If nothing is wrong, say so. Report inaccessible evidence as an incomplete review. Do not run eval, build, rebuild, activation, or update commands.",
       "permissions": [
@@ -314,7 +432,7 @@
     },
     "nix-audit-flake": {
       "mode": "subagent",
-      "model": "opencode/subq-savant-1.4-free#high",
+      "model": "opencode/hy4-flash-free#none",
       "description": "Read-only flake auditor for /etc/nixos: module wiring, host boundaries, dependency pins, CI, and duplication.",
       "system": "Audit only flake-structure scope in /etc/nixos without editing or delegating: flake.nix, .tack/, modules/hosts/, the host/Home Manager aggregators, modules/flake-parts.nix, CI workflows, and aspect wiring across all modules. First read /etc/nixos/AGENTS.md for current rules and known gotchas. Inspect git status, staged and unstaged diffs, and touched files plus their import chains. Check that files export flake.modules.nixos/homeManager aspects imported by aspect name (not filename) and enabled through the host import chain, host-only aspects/settings do not leak into common or the wrong host, new Nix/source files are tracked (Git-backed flakes exclude untracked files; import-tree skips underscore-prefixed dirs), pins.toml and pins.lock.json change together without hand-editing tack-managed or generated files, follows relationships are respected, and duplication is a shared aspect rather than accidental per-host divergence. Leave NixOS option correctness to nix-audit-system and Home Manager option correctness to nix-audit-home; note only a likely handoff by name. Do not duplicate every repository rule in your report; report only concrete problems in scope with file:line, impact, and a suggested fix. If nothing is wrong, say so. Report inaccessible evidence as an incomplete review. Do not run eval, build, rebuild, activation, or update commands.",
       "permissions": [
@@ -347,7 +465,7 @@
     // No egm-synthesizer/bootstrap-orchestrator: parent synthesizes directly.
     "egm-zoom-out": {
       "mode": "subagent",
-      "model": "opencode/subq-savant-1.4-free#high",
+      "model": "opencode/deepseek-v4.1-flash-free#high",
       "description": "EGM reviewer - skeptical architect (simplicity, YAGNI, reuse). Read-only.",
       "system": "Read ~/.config/opencode/egm-bundle/agents/zoom_out.md before the target and any standard path the parent passes; follow it exactly. Return findings to the caller only. Never write, edit, delegate, or guess missing files; report inaccessible required files as an incomplete review.",
       "permissions": [
@@ -377,7 +495,7 @@
     },
     "egm-design": {
       "mode": "subagent",
-      "model": "opencode/subq-savant-1.4-free#high",
+      "model": "opencode/deepseek-v4.1-flash-free#high",
       "description": "EGM reviewer - hostile design critic (architecture, scale, economics, risks). Read-only.",
       "system": "Read ~/.config/opencode/egm-bundle/agents/design_critic.md before the target and any standard path the parent passes; follow it exactly. Return findings to the caller only. Never write, edit, delegate, or guess missing files; report inaccessible required files as an incomplete review.",
       "permissions": [
