@@ -1,17 +1,17 @@
 { inputs, ... }:
 
 {
-  flake.modules.homeManager.noctalia = { ... }:
+  flake.modules.homeManager.noctalia =
+    { ... }:
 
+    {
+      imports = [
+        inputs.noctalia.homeModules.default
+      ];
 
-  {
-    imports = [
-      inputs.noctalia.homeModules.default
-    ];
-
-    programs.noctalia = {
-      enable = true;
-      systemd.enable = false;
+      programs.noctalia = {
+        enable = true;
+        systemd.enable = false;
+      };
     };
-  };
 }

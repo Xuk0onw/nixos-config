@@ -42,21 +42,21 @@
         inactive_tab_foreground = "#C0C0C0";
 
         # --- Terminal Colors ---
-        color0  = "#1A2333";
-        color8  = "#50627A";
-        color1  = "#FF9AA2";
-        color9  = "#FFB3BA";
-        color2  = "#A8E6CF";
+        color0 = "#1A2333";
+        color8 = "#50627A";
+        color1 = "#FF9AA2";
+        color9 = "#FFB3BA";
+        color2 = "#A8E6CF";
         color10 = "#C8FACC";
-        color3  = "#FFE29A";
+        color3 = "#FFE29A";
         color11 = "#FFF0B3";
-        color4  = "#8FBCFF";
+        color4 = "#8FBCFF";
         color12 = "#B4D4FF";
-        color5  = "#C7B8FF";
+        color5 = "#C7B8FF";
         color13 = "#D8CCFF";
-        color6  = "#9BE7FF";
+        color6 = "#9BE7FF";
         color14 = "#C9F3FF";
-        color7  = "#DDE7F5";
+        color7 = "#DDE7F5";
         color15 = "#FFFFFF";
         cursor_shape = "block";
         shell_integration = "no-cursor";

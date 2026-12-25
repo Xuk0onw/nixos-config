@@ -38,7 +38,6 @@
           regular6 = "94e2d5";
           regular7 = "bac2de";
 
-
           bright0 = "585b70";
           bright1 = "f38ba8";
           bright2 = "a6e3a1";

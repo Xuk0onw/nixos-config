@@ -6,7 +6,6 @@
       inputs.nix-cachyos-kernel.overlays.pinned
     ];
 
-    boot.kernelPackages = lib.mkForce
-      pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-zen4;
+    boot.kernelPackages = lib.mkForce pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-zen4;
   };
 }

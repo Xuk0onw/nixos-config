@@ -179,8 +179,14 @@
           enable = true;
           settings.delay = 300;
           settings.triggers = [
-            { __unkeyed-1 = "<auto>"; mode = "nixsotc"; }
-            { __unkeyed-1 = ";"; mode = "n"; }
+            {
+              __unkeyed-1 = "<auto>";
+              mode = "nixsotc";
+            }
+            {
+              __unkeyed-1 = ";";
+              mode = "n";
+            }
           ];
         };
 
@@ -481,7 +487,7 @@
               settings.Lua = {
                 workspace = {
                   checkThirdParty = false;
-                  library = [{ __raw = "vim.env.VIMRUNTIME"; }];
+                  library = [ { __raw = "vim.env.VIMRUNTIME"; } ];
                 };
                 hint = {
                   enable = true;
@@ -636,7 +642,10 @@
               end)()
             '';
             formatters.kdlfmt.command = "kdlfmt";
-            formatters.kdlfmt.args = [ "format" "--stdin" ];
+            formatters.kdlfmt.args = [
+              "format"
+              "--stdin"
+            ];
             formatters.oxfmt.require_cwd = true;
             format_on_save.__raw = ''
               function(bufnr)

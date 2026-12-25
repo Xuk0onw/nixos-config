@@ -38,14 +38,17 @@
       extraConfig.pipewire."92-low-latency" = {
         "context.properties" = {
           "default.clock.rate" = 48000;
-          "default.clock.allowed-rates" = [ 44100 48000 ];
+          "default.clock.allowed-rates" = [
+            44100
+            48000
+          ];
         };
       };
     };
     services.pipewire.wireplumber.extraConfig."11-bluetooth-policy" = {
       "monitor.bluez.rules" = [
         {
-          matches = [{ "node.name" = "~bluez_output.*"; }];
+          matches = [ { "node.name" = "~bluez_output.*"; } ];
           actions = {
             update-props = {
               "audio.rate" = 48000;

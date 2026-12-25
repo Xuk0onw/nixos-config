@@ -14,7 +14,12 @@ let
     )
   );
   config = pkgs.writeText "sandbox-opencode.json" (
-    builtins.toJSON (removeAttrs settings [ "plugins" "compaction" ])
+    builtins.toJSON (
+      removeAttrs settings [
+        "plugins"
+        "compaction"
+      ]
+    )
   );
   # The downloaded Chromium engine runs through nix-ld.
   browserLibs = lib.makeLibraryPath (

@@ -2,13 +2,15 @@
 
 {
   flake.modules.nixos.thinkpad = { lib, pkgs, ... }: {
-    imports = (with config.flake.modules.nixos; [
-      common
-      hardware-thinkpad
-      edgepad
-    ]) ++ [
-      inputs.nixvim.nixosModules.nixvim
-    ];
+    imports =
+      (with config.flake.modules.nixos; [
+        common
+        hardware-thinkpad
+        edgepad
+      ])
+      ++ [
+        inputs.nixvim.nixosModules.nixvim
+      ];
 
     networking.hostName = "thinkpad";
     boot.kernelPackages = pkgs.linuxPackages_xanmod;

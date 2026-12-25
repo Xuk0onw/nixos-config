@@ -27,6 +27,11 @@
         flakeCheck = true;
         flakeFormatter = true;
         projectRootFile = "flake.nix";
+        settings.excludes = [
+          "devices/*.nix"
+          # mdformat rewrites the YAML metadata OpenCode uses to load this skill.
+          "modules/home/config/opencode/skills/git-workflow/SKILL.md"
+        ];
         programs.nixfmt.enable = true;
         programs.jsonfmt.enable = true;
         programs.mdformat.enable = true;
@@ -42,7 +47,8 @@
           pkgs.php.packages.composer
           pkgs.nodejs
           pkgs.laravel
-        ] ++ perSystemArgs.config.pre-commit.settings.enabledPackages;
+        ]
+        ++ perSystemArgs.config.pre-commit.settings.enabledPackages;
       };
     };
 }

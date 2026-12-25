@@ -13,9 +13,11 @@
       mpv
       ffmpeg
 
-      (python3.withPackages (ps: with ps; [
-        websockets
-      ]))
+      (python3.withPackages (
+        ps: with ps; [
+          websockets
+        ]
+      ))
     ];
   };
 }

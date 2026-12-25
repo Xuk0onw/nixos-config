@@ -4,10 +4,20 @@
   flake.modules.homeManager.yazi = { pkgs, ... }: {
     programs.yazi = {
       enable = true;
-      extraPackages = with pkgs; [ ouch wl-clipboard ripdrag allmytoes imagemagick ];
+      extraPackages = with pkgs; [
+        ouch
+        wl-clipboard
+        ripdrag
+        allmytoes
+        imagemagick
+      ];
       settings = {
         mgr = {
-          ratio = [ 1 4 3 ];
+          ratio = [
+            1
+            4
+            3
+          ];
           sort_by = "natural";
           sort_dir_first = true;
           show_hidden = true;
@@ -15,24 +25,56 @@
         };
         plugin = {
           prepend_fetchers = [
-            { url = "*"; run = "git"; group = "git"; }
-            { url = "*/"; run = "git"; group = "git"; }
+            {
+              url = "*";
+              run = "git";
+              group = "git";
+            }
+            {
+              url = "*/";
+              run = "git";
+              group = "git";
+            }
           ];
           prepend_previewers = [
             {
               mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}";
               run = "ouch";
             }
-            { mime = "image/svg+xml"; run = "magick"; }
-            { mime = "image/heic"; run = "magick"; }
-            { mime = "image/jxl"; run = "magick"; }
-            { mime = "image/*"; run = "allmytoes"; }
+            {
+              mime = "image/svg+xml";
+              run = "magick";
+            }
+            {
+              mime = "image/heic";
+              run = "magick";
+            }
+            {
+              mime = "image/jxl";
+              run = "magick";
+            }
+            {
+              mime = "image/*";
+              run = "allmytoes";
+            }
           ];
           prepend_preloaders = [
-            { mime = "image/svg+xml"; run = "magick"; }
-            { mime = "image/heic"; run = "magick"; }
-            { mime = "image/jxl"; run = "magick"; }
-            { mime = "image/*"; run = "allmytoes"; }
+            {
+              mime = "image/svg+xml";
+              run = "magick";
+            }
+            {
+              mime = "image/heic";
+              run = "magick";
+            }
+            {
+              mime = "image/jxl";
+              run = "magick";
+            }
+            {
+              mime = "image/*";
+              run = "allmytoes";
+            }
           ];
         };
       };
@@ -107,12 +149,14 @@
           setup = true;
         };
         contextmenu = {
-          package = "${pkgs.fetchFromGitHub {
-            owner = "lostofctrl";
-            repo = "yazi-contextmenu";
-            rev = "751e13800c434439f235d1de27dd666e5d44e767";
-            hash = "sha256-G4Oj3S8dT9KUQcROuK3c1pkjIwhPzUJLIU7NJYOSgi0=";
-          }}/contextmenu.yazi";
+          package = "${
+            pkgs.fetchFromGitHub {
+              owner = "lostofctrl";
+              repo = "yazi-contextmenu";
+              rev = "751e13800c434439f235d1de27dd666e5d44e767";
+              hash = "sha256-G4Oj3S8dT9KUQcROuK3c1pkjIwhPzUJLIU7NJYOSgi0=";
+            }
+          }/contextmenu.yazi";
           setup = true;
         };
         smart-filter = pkgs.yaziPlugins.smart-filter;
@@ -142,7 +186,10 @@
       };
       keymap.mgr.prepend_keymap = [
         {
-          on = [ "g" "d" ];
+          on = [
+            "g"
+            "d"
+          ];
           run = "cd ~/Downloads";
           desc = "Go to Downloads";
         }
@@ -167,7 +214,10 @@
           desc = "Compress with ouch";
         }
         {
-          on = [ "c" "w" ];
+          on = [
+            "c"
+            "w"
+          ];
           run = "plugin wl-clipboard";
           desc = "Copy paths to Wayland clipboard";
         }
@@ -187,17 +237,26 @@
           desc = "Paste into hovered directory or CWD";
         }
         {
-          on = [ "g" "v" ];
+          on = [
+            "g"
+            "v"
+          ];
           run = "plugin vcs-files";
           desc = "Show Git file changes";
         }
         {
-          on = [ "c" "m" ];
+          on = [
+            "c"
+            "m"
+          ];
           run = "plugin chmod";
           desc = "Chmod selected files";
         }
         {
-          on = [ "b" "m" ];
+          on = [
+            "b"
+            "m"
+          ];
           run = "plugin bookmarks save";
           desc = "Save bookmark";
         }
@@ -207,12 +266,18 @@
           desc = "Jump to bookmark";
         }
         {
-          on = [ "b" "d" ];
+          on = [
+            "b"
+            "d"
+          ];
           run = "plugin bookmarks delete";
           desc = "Delete bookmark";
         }
         {
-          on = [ "b" "D" ];
+          on = [
+            "b"
+            "D"
+          ];
           run = "plugin bookmarks delete_all";
           desc = "Delete all bookmarks";
         }
@@ -250,8 +315,14 @@
         genericName = "File Manager";
         comment = "Terminal file manager";
         exec = "kitty -e yazi %f";
-        mimeType = [ "inode/directory" "x-scheme-handler/file" ];
-        categories = [ "System" "FileManager" ];
+        mimeType = [
+          "inode/directory"
+          "x-scheme-handler/file"
+        ];
+        categories = [
+          "System"
+          "FileManager"
+        ];
         terminal = false;
       };
     };

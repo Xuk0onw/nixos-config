@@ -58,7 +58,10 @@
     };
 
     # MySQL 8 on 3307, hand-rolled second instance
-    users.users.mysql8 = { isSystemUser = true; group = "mysql8"; };
+    users.users.mysql8 = {
+      isSystemUser = true;
+      group = "mysql8";
+    };
     users.groups.mysql8 = { };
     environment.etc."mysql8/my.cnf".text = ''
       [mysqld]
@@ -138,8 +141,7 @@
       pkgs.php.packages.composer
       pkgs.nodejs
       pkgs.laravel
-      (pkgs.writeShellScriptBin "mysql8"
-        ''exec ${pkgs.mysql84}/bin/mysql --socket=/run/mysqld8/mysqld.sock "$@"'')
+      (pkgs.writeShellScriptBin "mysql8" ''exec ${pkgs.mysql84}/bin/mysql --socket=/run/mysqld8/mysqld.sock "$@"'')
     ];
   };
 }

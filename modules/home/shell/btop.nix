@@ -23,22 +23,24 @@
       Install.WantedBy = [ "default.target" ];
       Service = {
         Type = "oneshot";
-        ExecStart = toString (pkgs.writeShellScript "btop-theme" ''
-          set -eu
-          PATH=${pkgs.coreutils}/bin
-          scheme="$HOME/.cache/skwd-wall-v2/scheme.json"
-          theme="''${XDG_CONFIG_HOME:-$HOME/.config}/btop/themes/skwd-wall.theme"
-          fallback=${../config/btop/catppuccin_mocha.theme}
-          mkdir -p "$(dirname "$theme")"
-          tmp=$(mktemp "$theme.XXXXXX")
-          trap 'rm -f "$tmp"' EXIT
+        ExecStart = toString (
+          pkgs.writeShellScript "btop-theme" ''
+            set -eu
+            PATH=${pkgs.coreutils}/bin
+            scheme="$HOME/.cache/skwd-wall-v2/scheme.json"
+            theme="''${XDG_CONFIG_HOME:-$HOME/.config}/btop/themes/skwd-wall.theme"
+            fallback=${../config/btop/catppuccin_mocha.theme}
+            mkdir -p "$(dirname "$theme")"
+            tmp=$(mktemp "$theme.XXXXXX")
+            trap 'rm -f "$tmp"' EXIT
 
-          if [ ! -r "$scheme" ] || ! ${pkgs.jq}/bin/jq -er -f ${../config/btop/skwd-wall.jq} "$scheme" > "$tmp"; then
-            cat "$fallback" > "$tmp"
-          fi
-          mv -f "$tmp" "$theme"
-          ${pkgs.procps}/bin/pkill -USR2 -u "$UID" -x btop || [ "$?" = 1 ]
-        '');
+            if [ ! -r "$scheme" ] || ! ${pkgs.jq}/bin/jq -er -f ${../config/btop/skwd-wall.jq} "$scheme" > "$tmp"; then
+              cat "$fallback" > "$tmp"
+            fi
+            mv -f "$tmp" "$theme"
+            ${pkgs.procps}/bin/pkill -USR2 -u "$UID" -x btop || [ "$?" = 1 ]
+          ''
+        );
       };
     };
   };

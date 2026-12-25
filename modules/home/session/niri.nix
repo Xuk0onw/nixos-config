@@ -1,30 +1,53 @@
 { ... }:
 
 let
-  mkNiri = { terminal, terminalName, scale, desktopBinds }: { pkgs, ... }:
+  mkNiri =
+    {
+      terminal,
+      terminalName,
+      scale,
+      desktopBinds,
+    }:
+    { pkgs, ... }:
     let
       rawConfig = builtins.readFile ../config/niri.kdl;
-      finalConfig = builtins.replaceStrings
-        [ "@TERMINAL@" "@TERMINAL_NAME@" "@QUICKSHELL_BIND@" "@ROFI_BIND@" "@DESKTOP_APP_BINDS@" ]
-        [
-          terminal
-          terminalName
-          (if desktopBinds then ''
-            Ctrl+Space hotkey-overlay-title="Quickshell Launcher" {
-                spawn "qs" "ipc" "call" "launcher" "open";
-            }
-          '' else "")
-          (if desktopBinds then ''
-            Mod+D {
-                spawn "sh" "-c" "pkill -x rofi || ~/.config/rofi/launchers/type-6/launcher.sh";
-            }
-          '' else "")
-          (if desktopBinds then ''
-            Mod+Shift+W { spawn "helium"; }
-            Mod+S { spawn "steam"; }
-          '' else "")
-        ]
-        rawConfig;
+      finalConfig =
+        builtins.replaceStrings
+          [ "@TERMINAL@" "@TERMINAL_NAME@" "@QUICKSHELL_BIND@" "@ROFI_BIND@" "@DESKTOP_APP_BINDS@" ]
+          [
+            terminal
+            terminalName
+            (
+              if desktopBinds then
+                ''
+                  Ctrl+Space hotkey-overlay-title="Quickshell Launcher" {
+                      spawn "qs" "ipc" "call" "launcher" "open";
+                  }
+                ''
+              else
+                ""
+            )
+            (
+              if desktopBinds then
+                ''
+                  Mod+D {
+                      spawn "sh" "-c" "pkill -x rofi || ~/.config/rofi/launchers/type-6/launcher.sh";
+                  }
+                ''
+              else
+                ""
+            )
+            (
+              if desktopBinds then
+                ''
+                  Mod+Shift+W { spawn "helium"; }
+                  Mod+S { spawn "steam"; }
+                ''
+              else
+                ""
+            )
+          ]
+          rawConfig;
     in
     {
       xdg.configFile."niri/config.kdl".text = ''

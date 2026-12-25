@@ -31,7 +31,11 @@
         exec ${playwright-test}/bin/playwright "$@"
       '')
       (onlyoffice-desktopeditors.override {
-        extraFontPackages = [ corefonts vista-fonts liberation_ttf ];
+        extraFontPackages = [
+          corefonts
+          vista-fonts
+          liberation_ttf
+        ];
       })
       qalculate-gtk
       vscodium

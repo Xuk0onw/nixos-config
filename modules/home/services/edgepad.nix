@@ -27,17 +27,26 @@
         {
           zone = "top";
           direction = "tap";
-          action = [ "playerctl" "play-pause" ];
+          action = [
+            "playerctl"
+            "play-pause"
+          ];
         }
         {
           zone = "top";
           direction = "right";
-          action = [ "playerctl" "next" ];
+          action = [
+            "playerctl"
+            "next"
+          ];
         }
         {
           zone = "top";
           direction = "left";
-          action = [ "playerctl" "previous" ];
+          action = [
+            "playerctl"
+            "previous"
+          ];
         }
       ];
     };
