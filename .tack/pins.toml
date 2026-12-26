@@ -149,12 +149,6 @@ type = "fetch"
 url = "github:emilkowalski/skills"
 type = "fetch"
 
-[inputs.edgepad]
-url = "github:assembledev/edgepad"
-
-[inputs.edgepad.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.nix-auth]
 url = "github:numtide/nix-auth"
 

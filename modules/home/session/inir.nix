@@ -1,12 +1,17 @@
 { inputs, lib, ... }:
 
 {
-  flake.modules.homeManager.inir = { config, ... }: {
+  flake.modules.homeManager.inir = { config, options, pkgs, ... }: {
     imports = [ inputs.inir.homeModules.default ];
 
     programs.inir = {
       enable = true;
       niriConfig.seed = false;
+
+      # Use the already-installed btop in iNiR's runtime dependencies instead of Mission Center.
+      package = options.programs.inir.package.default.override {
+        pkgs = pkgs // { mission-center = config.programs.btop.package; };
+      };
     };
 
     # Keep iNiR's doctor from replacing Home Manager's .bashrc symlink.

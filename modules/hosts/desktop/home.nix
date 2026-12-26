@@ -5,7 +5,6 @@
     imports = with config.flake.modules.homeManager; [
       niri-desktop
       umbriel-desktop
-      edgepad
       kitty
       rofi
       opencode

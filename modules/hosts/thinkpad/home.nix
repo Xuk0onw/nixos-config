@@ -5,7 +5,6 @@
     imports = with config.flake.modules.homeManager; [
       niri-thinkpad
       umbriel-thinkpad
-      edgepad
       foot
       fuzzel
     ];
