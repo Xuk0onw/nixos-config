@@ -17,7 +17,7 @@ jobs:
       matrix:
         host: [desktop, thinkpad]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: DeterminateSystems/nix-installer-action@main
 
       - name: Scan ${{ matrix.host }} dependencies
@@ -93,7 +93,7 @@ jobs:
 
       - name: Upload vulnerability report
         if: ${{ !cancelled() && steps.filter.outcome == 'success' && steps.filter.outputs.count != '' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: findings-${{ matrix.host }}
           path: report-${{ matrix.host }}.csv

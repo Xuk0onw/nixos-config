@@ -9,8 +9,18 @@
       niriConfig.seed = false;
 
       # Use the already-installed btop in iNiR's runtime dependencies instead of Mission Center.
+      # Upstream bug: qs-rs lists libva in appendRunpaths but not buildInputs, so autoPatchelf
+      # cannot find libva.so.2/libva-drm.so.2 at build time; add it for qs-rs only.
       package = options.programs.inir.package.default.override {
-        pkgs = pkgs // { mission-center = config.programs.btop.package; };
+        pkgs = pkgs // {
+          mission-center = config.programs.btop.package;
+          stdenv = pkgs.stdenv // {
+            mkDerivation = args: pkgs.stdenv.mkDerivation (args // {
+              buildInputs = (args.buildInputs or [ ])
+                ++ lib.optional (lib.hasPrefix "qs-rs" (args.pname or "")) (lib.getLib pkgs.libva);
+            });
+          };
+        };
       };
     };
 

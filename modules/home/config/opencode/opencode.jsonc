@@ -110,6 +110,13 @@
           "uvx",
           "mcp-server-fetch"
         ]
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "/home/xjle/.local/bin/browse",
+          "mcp"
+        ]
       }
     }
   },
