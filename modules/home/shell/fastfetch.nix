@@ -4,7 +4,11 @@
   flake.modules.homeManager.fastfetch =
     { pkgs, ... }:
     let
-      rule = "───────────────────────────────";
+      border = text: {
+        type = "custom";
+        format = "{#90}${text}{#}";
+      };
+      bottom = border "└──────────────────────────────────────────────────────────┘";
     in
     {
       programs.fastfetch = {
@@ -34,32 +38,94 @@
           logo = {
             source = "NixOS2";
             padding = {
-              top = 2;
+              top = 5;
               left = 1;
               right = 2;
             };
           };
 
           display = {
-            separator = "  ";
+            separator = ": ";
           };
 
           modules = [
+            (border "┌──────────────────────── Hardware ────────────────────────┐")
             {
-              type = "title";
-              format = "{#title}╭${rule} {#}{user-name-colored}";
+              type = "host";
+              key = "{#92}󰌢  PC          ";
             }
             {
-              type = "custom";
-              format = "{#title}│ {#}System Information";
+              type = "cpu";
+              key = "{#92}│ ├󰻠 CPU       ";
             }
+            {
+              type = "gpu";
+              key = "{#92}│ ├󰢮 GPU       ";
+            }
+            {
+              type = "memory";
+              key = "{#92}│ ├󰍛 Memory    ";
+            }
+            {
+              type = "disk";
+              key = "{#92}└ └󰋊 Disk (/)  ";
+              folders = "/";
+            }
+            bottom
+            "break"
+            (border "┌──────────────────────── Software ────────────────────────┐")
             {
               type = "os";
-              key = "{#title}│  {#keys}󰍹 OS";
+              key = "{#93}  OS          ";
+            }
+            {
+              type = "kernel";
+              key = "{#93}│ ├󰒋 Kernel    ";
+            }
+            {
+              type = "packages";
+              key = "{#93}│ ├󰏖 Packages  ";
+              format = "{all}";
+            }
+            {
+              type = "shell";
+              key = "{#93}└ └󰞷 Shell     ";
+            }
+            "break"
+            {
+              type = "title";
+              format = "{#1;94}  User        {#}: {user-name-colored}";
+            }
+            {
+              type = "de";
+              key = "{#94}│ ├󰧨 DE        ";
+            }
+            {
+              type = "wm";
+              key = "{#94}│ ├󱂬 WM        ";
+            }
+            {
+              type = "wmtheme";
+              key = "{#94}│ ├󰉼 Theme     ";
+            }
+            {
+              type = "terminalfont";
+              key = "{#94}│ ├󰛖 Font      ";
+            }
+            {
+              type = "display";
+              key = "{#94}└ └󰹑 Display   ";
+            }
+            bottom
+            "break"
+            (border "┌──────────────────── Uptime / Age / DT ───────────────────┐")
+            {
+              type = "uptime";
+              key = "{#95}  ❯  Uptime    ";
             }
             {
               type = "command";
-              key = "{#title}│  {#keys}󱦟 OS Age";
+              key = "{#95}  ❯  OS Age    ";
               text = ''
                 birth_install=$(stat -c %W /)
                 current=$(date +%s)
@@ -67,82 +133,17 @@
               '';
             }
             {
-              type = "kernel";
-              key = "{#title}│  {#keys}󰒋 Kernel";
+              type = "datetime";
+              key = "{#95}  ❯  DateTime  ";
             }
             {
-              type = "uptime";
-              key = "{#title}│  {#keys}󰅐 Uptime";
+              type = "battery";
+              key = "{#95}  ❯  Battery   ";
             }
-            {
-              type = "packages";
-              key = "{#title}│  {#keys}󰏖 Packages";
-              format = "{all}";
-            }
-            {
-              type = "custom";
-              format = "{#title}│{#}";
-            }
-            {
-              type = "custom";
-              format = "{#title}│ {#}Desktop Environment";
-            }
-            {
-              type = "de";
-              key = "{#title}│  {#keys}󰧨 DE";
-            }
-            {
-              type = "wm";
-              key = "{#title}│  {#keys}󱂬 WM";
-            }
-            {
-              type = "wmtheme";
-              key = "{#title}│  {#keys}󰉼 Theme";
-            }
-            {
-              type = "display";
-              key = "{#title}│  {#keys}󰹑 Resolution";
-            }
-            {
-              type = "shell";
-              key = "{#title}│  {#keys}󰞷 Shell";
-            }
-            {
-              type = "terminalfont";
-              key = "{#title}│  {#keys}󰛖 Font";
-            }
-            {
-              type = "custom";
-              format = "{#title}│{#}";
-            }
-            {
-              type = "custom";
-              format = "{#title}│ {#}Hardware Information";
-            }
-            {
-              type = "cpu";
-              key = "{#title}│  {#keys}󰻠 CPU";
-            }
-            {
-              type = "gpu";
-              key = "{#title}│  {#keys}󰢮 GPU";
-            }
-            {
-              type = "memory";
-              key = "{#title}│  {#keys}󰍛 Memory";
-            }
-            {
-              type = "disk";
-              key = "{#title}│  {#keys}󰋊 Disk (/)";
-              folders = "/";
-            }
-            {
-              type = "custom";
-              format = "{#title}│{#}";
-            }
+            bottom
             {
               type = "command";
-              key = "{#title}│{#}";
+              key = " ";
               text = ''
                 if [ -n "$NO_COLOR" ]; then
                   printf '● ● ● ● ● ● ● ●'
@@ -161,10 +162,6 @@
                 ' "$HOME/.cache/skwd-wall-v2/scheme.json" 2>/dev/null ||
                   printf '\033[30m● \033[31m● \033[32m● \033[33m● \033[34m● \033[35m● \033[36m● \033[37m●\033[0m'
               '';
-            }
-            {
-              type = "custom";
-              format = "{#title}╰${rule}╯{#}";
             }
           ];
         };
