@@ -193,9 +193,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "c82588c841cc53354c837356c6fd3b39cc7916b6",
-    "narHash": "sha256-kD9EFtQSy8gl8YHkS7SDQ/hn+wPE0RwHM4csP+oTIUQ=",
-    "lastModified": 1798347692,
+    "rev": "75f416d86b997f81c08f01bfe01e7e1779dbe3a3",
+    "narHash": "sha256-TNyKzkNd0JZeUOLl+Px3PTQFvI5KKiqtlVpTT4wb0Hs=",
+    "lastModified": 1798349279,
     "public": true
   },
   "mac-style-plymouth": {
@@ -210,9 +210,9 @@
     "type": "github",
     "owner": "mangowm",
     "repo": "mango",
-    "rev": "b767d5a1a42c672c37db705db043e18e3333f6ee",
-    "narHash": "sha256-ncNAYhnCRVyAnP1YQwzoC0M0AvGZiQQKiSNXa2duoF0=",
-    "lastModified": 1798335203,
+    "rev": "fbb780e37d365128c1dc9685b267fe69826391cd",
+    "narHash": "sha256-EXixdwD8LHsed92JUBOXQ53JdsQKPVz24JFxaUP/7/w=",
+    "lastModified": 1798355370,
     "public": true
   },
   "mattpocock-skills": {
@@ -342,9 +342,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "umbriel",
-    "rev": "0e2e9dc05948b1f13039f560cc23648ceee8858a",
-    "narHash": "sha256-83pFxi7RISxH/DdrdoYQYb0ToXT+639R6mcTArASBOo=",
-    "lastModified": 1798345925,
+    "rev": "329f32cbee700ef4aff206704235469f25add0ca",
+    "narHash": "sha256-vx4ASRtn6cWhs/RyHO+8LTyWygg+AlE0PL6GsG1YjP8=",
+    "lastModified": 1798360112,
     "public": true
   },
   "web-agent-skills": {
