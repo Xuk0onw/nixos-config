@@ -8,6 +8,7 @@
     {
       gtk = {
         enable = true;
+        colorScheme = "dark";
 
         font = {
           name = "Hurmit Nerd Font";
@@ -22,14 +23,6 @@
 
         iconTheme = {
           name = "Tela-circle-dark";
-        };
-
-        gtk3.extraConfig = {
-          gtk-application-prefer-dark-theme = 1;
-        };
-
-        gtk4.extraConfig = {
-          gtk-application-prefer-dark-theme = 1;
         };
       };
 
@@ -46,8 +39,6 @@
       home.packages = with pkgs; [
         orchis-theme
         qt6Packages.qtstyleplugin-kvantum
-        kdePackages.breeze-gtk
-        kdePackages.breeze-icons
         adwaita-icon-theme
         hicolor-icon-theme
         qt6Packages.qt6ct

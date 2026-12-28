@@ -8,6 +8,7 @@
         variables
         programs
         services
+        kde
         users
         docker
         bluetooth

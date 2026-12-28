@@ -14,11 +14,5 @@
       bibata-cursors
       nordzy-icon-theme
     ];
-
-    environment.etc."sddm.conf.d/cursor.conf".text = ''
-      [Theme]
-      CursorTheme=Bibata-Modern-Classic
-      CursorSize=22
-    '';
   };
 }

@@ -16,6 +16,7 @@
       home-programs
       home-services
       gtk-qt
+      kde
       noctalia
       dms
       mango

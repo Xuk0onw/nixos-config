@@ -17,7 +17,6 @@
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2-desktop
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.hermes-desktop
       inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
-      inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.plasma
       inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.default
       pkgs.wineWow64Packages.stable
       pkgs.wdisplays

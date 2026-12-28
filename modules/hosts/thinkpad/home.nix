@@ -10,7 +10,6 @@
     ];
 
     home.packages = with pkgs; [
-      inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.plasma
       inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.default
       foot
       fuzzel

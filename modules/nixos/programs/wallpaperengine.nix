@@ -1,10 +1,11 @@
-{ ... }:
+{ config, ... }:
 
 {
   flake.modules.nixos.wallpaperengine = { pkgs, ... }: {
+    imports = [ config.flake.modules.nixos.wallpaperengine-kde ];
+
     environment.systemPackages = with pkgs; [
       linux-wallpaperengine
-      kdePackages.wallpaper-engine-plugin
 
       mesa
       vulkan-loader

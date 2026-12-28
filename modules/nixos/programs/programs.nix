@@ -5,7 +5,6 @@
     environment.systemPackages = with pkgs; [
       inputs.iets.packages.${pkgs.stdenv.hostPlatform.system}.default
       wget
-      kdePackages.kdeconnect-kde
       speedtest-cli
       xwayland-satellite
       acpi
@@ -84,7 +83,6 @@
     programs.hyprland.enable = false;
     programs.fish.enable = true;
     programs.mtr.enable = true;
-    programs.kdeconnect.enable = true;
     programs.dconf.enable = true;
     programs.bash.enable = true;
     programs.mango.enable = false;

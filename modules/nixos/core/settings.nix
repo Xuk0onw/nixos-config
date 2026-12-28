@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  flake.modules.nixos.settings = { pkgs, ... }: {
+  flake.modules.nixos.settings = { ... }: {
     nixpkgs.config.allowUnfree = true;
 
     nix.settings = {
@@ -69,22 +69,6 @@
       "ja_JP.UTF-8/UTF-8"
       "id_ID.UTF-8/UTF-8"
     ];
-
-    services.displayManager.sddm = {
-      enable = true;
-      wayland.enable = true;
-      extraPackages = with pkgs; [
-        kdePackages.qtmultimedia
-        kdePackages.qtsvg
-        kdePackages.qt5compat
-      ];
-    };
-
-    programs.qylock = {
-      enable = true;
-      theme = "nier-automata";
-      sddm.enable = true;
-    };
 
     programs.nix-index-database.comma.enable = true;
 
