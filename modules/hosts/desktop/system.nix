@@ -29,6 +29,9 @@
     boot.kernelPackages = pkgs.linuxPackages_zen;
     boot.kernelParams = [ "amdgpu.dcdebugmask=0x10" ];
 
+    # The internal panel is connected to AMD on this hybrid laptop.
+    programs.steam.gamescopeSession.args = [ "--prefer-vk-device" "1002:1114" ];
+
     environment.systemPackages = with pkgs; [
       opentabletdriver
       mangohud

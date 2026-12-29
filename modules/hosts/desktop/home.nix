@@ -12,6 +12,12 @@
       yazi-desktop
     ];
 
+    # Steam uses the default cursor theme even when XCURSOR_THEME is set.
+    home.file.".icons/default/index.theme".text = ''
+      [Icon Theme]
+      Inherits=Bibata-Modern-Classic
+    '';
+
     home.packages = [
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2-desktop
