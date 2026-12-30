@@ -28,8 +28,8 @@
         "baseURL": "http://127.0.0.1:11434/v1"
       },
       "models": {
-        "qwen3.5:9b-q4_K_M": {
-          "name": "Qwen 3.5 9B q4_K_M (local)",
+        "ornith-1.5:9b": {
+          "name": "Ornith 1.5 9B (local)",
           "capabilities": {
             "tools": true
           },
@@ -38,24 +38,14 @@
             "output": 8192
           }
         },
-        "gemma4:12b-it-q4_K_M": {
-          "name": "gemma4:12b-it-q4_K_M (local)",
+        "hf.co/bartowski/granite-4.2-8b-GGUF:Q4_K_M": {
+          "name": "Granite 4.2 8B Q4_K_M (local)",
           "capabilities": {
             "tools": true
           },
           "limit": {
             "context": 32768,
             "output": 8192
-          }
-        },
-        "gemma4:e2b": {
-          "name": "Gemma 4 E2B (local)",
-          "capabilities": {
-            "tools": true
-          },
-          "limit": {
-            "context": 32768,
-            "output": 4096
           }
         }
       }

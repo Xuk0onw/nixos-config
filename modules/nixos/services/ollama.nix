@@ -16,9 +16,8 @@
       };
 
       loadModels = [
-        "gemma4:e2b"
-        "gemma4:12b-it-q4_K_M"
-        "qwen3.5:9b-q4_K_M"
+        "ornith-1.5:9b"
+        "hf.co/bartowski/granite-4.2-8b-GGUF:Q4_K_M"
       ];
     };
   };

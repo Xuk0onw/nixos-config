@@ -684,7 +684,7 @@
         plugins.codecompanion = {
           enable = true;
           settings = {
-            adapters.http.extend.ollama.schema.model.default = "qwen3.5:9b-q4_K_M";
+            adapters.http.extend.ollama.schema.model.default = "ornith-1.5:9b";
             strategies.chat.adapter = "ollama";
           };
         };
