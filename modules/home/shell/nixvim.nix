@@ -684,8 +684,40 @@
         plugins.codecompanion = {
           enable = true;
           settings = {
-            adapters.http.extend.ollama.schema.model.default = "ornith-1.5:9b";
-            strategies.chat.adapter = "ollama";
+            # An adapter-wide override would also replace the commit prompt's model.
+            interactions.chat.adapter = {
+              name = "ollama";
+              model = "ornith-1.5:9b";
+            };
+            prompt_library."Summarize staged changes" = {
+              interaction = "chat";
+              description = "Draft a Conventional Commit with local Qwen";
+              opts = {
+                alias = "staged";
+                auto_submit = true;
+                stop_context_insertion = true;
+                adapter = {
+                  name = "ollama";
+                  model = "qwen2.5-coder:3b";
+                };
+              };
+              prompts = [
+                {
+                  role = "user";
+                  opts.contains_code = true;
+                  content.__raw = ''
+                    function()
+                      local diff = vim.system({ "git", "diff", "--no-ext-diff", "--staged" }, { text = true }):wait()
+                      if diff.code ~= 0 then error(diff.stderr) end
+                      if diff.stdout == "" then error("No staged changes") end
+                      return "Summarize the staged diff in one line. Required format: type(scope): imperative summary. "
+                        .. "Choose feat, fix, docs, refactor, test, or chore. Example: chore(shell): enable fish completions. "
+                        .. "Output only the commit subject without a trailing period.\n\n" .. diff.stdout
+                    end
+                  '';
+                }
+              ];
+            };
           };
         };
         plugins.undotree.enable = true;
@@ -1778,7 +1810,7 @@
           {
             mode = "n";
             key = "<leader>gc";
-            action = "<cmd>CodeCompanion /commit<CR>";
+            action = "<cmd>CodeCompanion /staged<CR>";
             options.desc = "Generate commit message (ollama)";
           }
           {

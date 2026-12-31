@@ -16,6 +16,7 @@
       };
 
       loadModels = [
+        "qwen2.5-coder:3b"
         "ornith-1.5:9b"
         "hf.co/bartowski/granite-4.2-8b-GGUF:Q4_K_M"
       ];
