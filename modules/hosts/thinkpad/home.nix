@@ -10,7 +10,7 @@
     ];
 
     home.packages = with pkgs; [
-      inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.default
       foot
       fuzzel
       firefox

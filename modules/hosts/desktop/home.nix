@@ -18,12 +18,15 @@
       Inherits=Bibata-Modern-Classic
     '';
 
-    home.packages = [
-      inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2
-      inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2-desktop
-      inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.hermes-desktop
+    home.packages = with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
+      omp
+      t3code
+      t3code-desktop
+      opencode2
+      opencode2-desktop
+      hermes-desktop
       inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
-      inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.default
       pkgs.wineWow64Packages.stable
       pkgs.wdisplays
       pkgs.winetricks
