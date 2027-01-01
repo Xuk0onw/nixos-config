@@ -169,6 +169,7 @@
           enable = true;
           fromVscode = [
             { paths = "${pkgs.vimPlugins.friendly-snippets}"; }
+            { paths = ../config/nvim/snippets; }
           ];
         };
 
@@ -674,6 +675,17 @@
           };
         };
         plugins.mini-surround.enable = true;
+        plugins.smear-cursor = {
+          enable = true;
+          settings = {
+            # Kitty renders its own cursor trail.
+            enabled.__raw = ''vim.env.KITTY_WINDOW_ID == nil and vim.env.TERM ~= "xterm-kitty"'';
+            smear_between_buffers = false;
+            stiffness = 0.9;
+            trailing_stiffness = 0.8;
+            distance_stop_animating = 0.3;
+          };
+        };
         plugins.mini-ai.enable = true;
         plugins.mini-comment.enable = true;
         plugins.mini.enable = true;
@@ -1494,6 +1506,28 @@
             key = ";r";
             action.__raw = "function() require('snacks').picker.grep() end";
             options.desc = "Live grep (snacks)";
+          }
+          {
+            mode = [
+              "n"
+              "x"
+              "o"
+            ];
+            key = ";j";
+            action.__raw = "function() require('flash').jump() end";
+            options.desc = "Flash jump";
+          }
+          {
+            mode = "n";
+            key = ";s";
+            action.__raw = "function() require('snacks').picker.lsp_symbols() end";
+            options.desc = "Document symbols";
+          }
+          {
+            mode = "n";
+            key = ";m";
+            action.__raw = "function() require('snacks').picker.marks() end";
+            options.desc = "Marks";
           }
           {
             mode = "n";

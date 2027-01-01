@@ -163,12 +163,12 @@
     "type": "github",
     "owner": "pbakaus",
     "repo": "impeccable",
-    "rev": "e61499416c2ba80859b505233b423997b538ab8e",
-    "narHash": "sha256-ZqHyGiqhNUSuwwXE/6T8pdbBfZTSvbNrQ4J2ANRXXI0=",
-    "lastModified": 1798776620,
+    "rev": "9675a0585dc029209807bc9cf8ae61a3a0999ca2",
+    "narHash": "sha256-HrefcosN/hF+bm69/G+iLAVZBR5sb+YrDrg3tXUk0yU=",
+    "lastModified": 1798792183,
     "archive": {
-      "hash": "sha256-ItUly25zywWtBClpJOTYI6P362b/VTPTiFrCAsULTog=",
-      "outHash": "sha256-4jTAj5PXpOcLaGBwKmZ6iFCUWiNYpNwUPAr/K6F67Vg="
+      "hash": "sha256-o9H0qH0rQyqpoh+twVWfJ4Kbaas7pAxUI9G0yV0ySQ0=",
+      "outHash": "sha256-a36QhwBxoYMNKufcVj6Kov4ZuE0CWbnXSwxjEQMXkvQ="
     },
     "public": true
   },
@@ -210,9 +210,9 @@
     "type": "github",
     "owner": "mangowm",
     "repo": "mango",
-    "rev": "bc7628b46aadaf79b2567855ab5117f07722fc09",
-    "narHash": "sha256-Oy2hRIIGZ9FlVQt6rpeju163Ht6C54/LcxDmmg2LZ8g=",
-    "lastModified": 1798732893,
+    "rev": "cd1ced1c93aa462e7b0f6885b033697624bc751e",
+    "narHash": "sha256-uaX+3yh6cpVkTmIX/cWxWBFlnkahxyCTe7JmdTY7Oqw=",
+    "lastModified": 1798785706,
     "public": true
   },
   "mattpocock-skills": {
@@ -365,9 +365,9 @@
     "type": "github",
     "owner": "0xc000022070",
     "repo": "zen-browser-flake",
-    "rev": "0bc97d1ec31598634408af5851eb78158e146799",
-    "narHash": "sha256-XcTBkv2VI4L+qmMqvVLLXIBwFjWL0MKK7fzDYXGXEbs=",
-    "lastModified": 1798616813,
+    "rev": "5010e32623de48a08797e7d3f2993af0e61970f3",
+    "narHash": "sha256-nw4cMk33SaaZe7dyF2A/kwyNP9iNGBRfdK/o9Lsjd4U=",
+    "lastModified": 1798790159,
     "public": true
   }
 }

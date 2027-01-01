@@ -19,6 +19,9 @@
         background_opacity = "0.55";
         window_padding_width = 8;
         cursor_blink_interval = 0;
+        cursor_trail = 1;
+        cursor_trail_decay = "0.08 0.20";
+        cursor_trail_start_threshold = 1;
         tab_bar_style = "powerline";
         tab_powerline_style = "slanted";
         scrollback_lines = 10000;

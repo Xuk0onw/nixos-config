@@ -58,11 +58,6 @@ rules; this is the short list of why things are the way they are.
 
 ## Session and theming
 
-- iNiR's `qs-rs` prebuilt lists `libva` in `appendRunpaths` but not
-  `buildInputs`, so `autoPatchelf` fails on `libva.so.2`/`libva-drm.so.2`.
-  `modules/home/session/inir.nix` wraps `pkgs.stdenv.mkDerivation` passed to
-  the iNiR package to add `libva` for `qs-rs*` only; drop when upstream fixes
-  `nix/prebuilt.nix`.
 - iNiR binds to `umbriel.service`, not upstream `niri.service`, and its
   Quickshell override avoids a `bin/qs` collision. Keep the exact
   `# iNiR environment` Bash block in `modules/home/session/inir.nix`, or

@@ -8,7 +8,7 @@
       kitty
       rofi
       opencode
-      # inir # disabled: qs-rs build fails on missing libva (upstream packaging bug)
+      inir
       yazi-desktop
     ];
 
