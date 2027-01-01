@@ -43,6 +43,7 @@
       termius
       obsidian
       bitwarden-desktop
+      proton-vpn
     ];
 
     home.sessionVariables = {
