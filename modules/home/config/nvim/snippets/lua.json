@@ -1,0 +1,11 @@
+{
+  "Neovim keymap": {
+    "prefix": "kmap",
+    "body": [
+      "vim.keymap.set('${1:n}', '${2:<leader>}', function()",
+      "  ${3}",
+      "end, { desc = '${4:Description}' })$0"
+    ],
+    "description": "Neovim Lua callback mapping"
+  }
+}

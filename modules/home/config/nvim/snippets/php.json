@@ -1,0 +1,18 @@
+{
+  "Laravel dump and die": {
+    "prefix": "dd",
+    "body": [
+      "dd(${1:\\$value});$0"
+    ],
+    "description": "Dump a value and stop execution"
+  },
+  "Laravel GET route": {
+    "prefix": "routeget",
+    "body": [
+      "Route::get('${1:/}', function () {",
+      "    ${0}",
+      "});"
+    ],
+    "description": "Laravel GET closure route"
+  }
+}

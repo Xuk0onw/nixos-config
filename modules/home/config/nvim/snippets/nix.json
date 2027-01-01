@@ -1,0 +1,53 @@
+{
+  "NixOS aspect": {
+    "prefix": "nmod",
+    "body": [
+      "{ ... }:",
+      "",
+      "{",
+      "  flake.modules.nixos.${1:name} =",
+      "    { pkgs, ... }:",
+      "    {",
+      "      $0",
+      "    };",
+      "}"
+    ],
+    "description": "NixOS flake-parts aspect"
+  },
+  "Home Manager aspect": {
+    "prefix": "hmod",
+    "body": [
+      "{ ... }:",
+      "",
+      "{",
+      "  flake.modules.homeManager.${1:name} =",
+      "    { pkgs, ... }:",
+      "    {",
+      "      $0",
+      "    };",
+      "}"
+    ],
+    "description": "Home Manager flake-parts aspect"
+  },
+  "Nixvim keymap": {
+    "prefix": "nkey",
+    "body": [
+      "{",
+      "  mode = \"${1:n}\";",
+      "  key = \"${2:<leader>}\";",
+      "  action.__raw = \"function() ${3} end\";",
+      "  options.desc = \"${4:Description}\";",
+      "}$0"
+    ],
+    "description": "Nixvim Lua keymap"
+  },
+  "Package list": {
+    "prefix": "npkg",
+    "body": [
+      "${1:home.packages} = with pkgs; [",
+      "  $0",
+      "];"
+    ],
+    "description": "Package list from pkgs"
+  }
+}
